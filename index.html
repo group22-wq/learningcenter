@@ -3,286 +3,299 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KF Tutorial | مركز تعليم الذكاء الاصطناعي والبرمجة - كفرنجة</title>
-    <meta name="description" content="مركز KF Tutorial في كفرنجة، الأردن. خيارك الأول لتعلم الذكاء الاصطناعي، برمجة تطبيقات الويب والهواتف، وعلوم البيانات.">
+    <title>أكاديمية KF المجرة | معهد تدريب الجيدي والذكاء الاصطناعي كفرنجة</title>
+    <meta name="description" content="انضم إلى أكاديمية KF المجرة في كفرنجة. بوابتك لإتقان البرمجة والذكاء الاصطناعي لتصبح أحد فرسان الجيدي التقنيين. لتكن القوة معك!">
     
     <!-- Google Fonts: Tajawal -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome -->
+    <!-- FontAwesome for Galactic Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- AOS Animation CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <!-- Swiper CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
 
-    <!-- Tailwind CSS (via CDN for single file) -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Minified Tailwind CSS Output -->
+    <link rel="stylesheet" href="dist/output.css">
     
-    <!-- Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Tajawal', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: '#4f46e5', // Indigo 600
-                        secondary: '#9333ea', // Purple 600
-                        darkBg: '#0f172a', // Slate 900
-                        cardDark: 'rgba(30, 41, 59, 0.7)',
-                        cardLight: 'rgba(255, 255, 255, 0.7)',
-                    },
-                    animation: {
-                        'spin-slow': 'spin 8s linear infinite',
-                        'blob': 'blob 7s infinite',
-                    },
-                    keyframes: {
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        /* Base & Scrollbar */
-        ::-webkit-scrollbar { width: 10px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        .dark ::-webkit-scrollbar-track { background: #1e293b; }
-        ::-webkit-scrollbar-thumb { background: #6366f1; border-radius: 5px; }
-        ::-webkit-scrollbar-thumb:hover { background: #4f46e5; }
+        /* Base Styling & Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #03000a; }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
 
         body {
             -webkit-tap-highlight-color: transparent;
+            background-color: #03000a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            font-family: 'Tajawal', sans-serif;
         }
 
-        /* Preloader */
+        /* Galactic Custom Lightsaber Cursor */
+        @media (pointer: fine) {
+            body { cursor: none; }
+            .cursor-blade {
+                position: fixed;
+                top: 0; left: 0;
+                transform: translate(-50%, -100%) rotate(-45deg);
+                transform-origin: bottom center;
+                width: 4px; height: 35px;
+                background-color: #fff;
+                border-radius: 4px 4px 0 0;
+                box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary);
+                z-index: 9999;
+                pointer-events: none;
+                transition: transform 0.05s ease-out;
+            }
+            .cursor-hilt {
+                position: fixed;
+                top: 0; left: 0;
+                width: 6px; height: 10px;
+                background: linear-gradient(to bottom, #999, #444);
+                border-radius: 0 0 2px 2px;
+                transform: translate(-50%, 0) rotate(-45deg);
+                transform-origin: top center;
+                z-index: 9998;
+                pointer-events: none;
+            }
+            a:hover ~ .cursor-blade, button:hover ~ .cursor-blade, select:hover ~ .cursor-blade, input:hover ~ .cursor-blade, textarea:hover ~ .cursor-blade {
+                box-shadow: 0 0 15px var(--secondary), 0 0 30px var(--secondary), 0 0 45px var(--secondary);
+                height: 45px;
+            }
+        }
+
+        /* Scanlines Overlay for retro hologram effect */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            background-size: 100% 4px;
+            z-index: 40;
+            opacity: 0.3;
+        }
+
+        /* Glassmorphism Sci-fi Panels */
+        .galactic-glass {
+            background: rgba(10, 15, 30, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 255, 255, 0.05), inset 0 0 15px rgba(0, 255, 255, 0.02);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .dark .galactic-glass {
+            background: rgba(20, 5, 15, 0.65);
+            border: 1px solid rgba(255, 0, 60, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(255, 0, 60, 0.05), inset 0 0 15px rgba(255, 0, 60, 0.02);
+        }
+        .galactic-glass:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow), inset 0 0 10px rgba(0, 255, 255, 0.05);
+        }
+
+        /* Star Wars Title intro animation styling */
+        .title-glow {
+            text-shadow: 0 0 8px var(--primary-glow), 0 0 15px var(--primary-glow);
+        }
+
+        /* Sound Toggle button pulsate */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 8px var(--primary-glow); }
+            50% { box-shadow: 0 0 18px var(--primary-glow); }
+        }
+        .sound-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Grid lines animation backdrop */
+        .grid-lines {
+            position: absolute;
+            inset: 0;
+            background-size: 50px 50px;
+            background-image:
+                linear-gradient(to right, rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .dark .grid-lines {
+            background-image:
+                linear-gradient(to right, rgba(255, 0, 60, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 0, 60, 0.02) 1px, transparent 1px);
+        }
+
+        /* Preloader Stylings */
         #preloader {
             position: fixed;
             inset: 0;
-            background: #ffffff;
+            background: #03000a;
             z-index: 9999;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.6s cubic-bezier(0.77, 0, 0.175, 1);
         }
-        .dark #preloader { background: #0f172a; }
-        .loader-core {
-            width: 50px;
-            height: 50px;
-            border: 4px solid #e2e8f0;
-            border-top-color: #4f46e5;
+        .portal-ring {
+            width: 100px; height: 100px;
+            border: 2px solid transparent;
+            border-top-color: #00ffff;
+            border-bottom-color: #ff003c;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            animation: spin 1.5s linear infinite;
         }
-
-        /* Custom Cursor */
-        @media (pointer: fine) {
-            body { cursor: none; }
-            .cursor-dot, .cursor-outline {
-                position: fixed;
-                top: 0; left: 0;
-                transform: translate(-50%, -50%);
-                border-radius: 50%;
-                z-index: 9999;
-                pointer-events: none;
-            }
-            .cursor-dot {
-                width: 8px; height: 8px;
-                background-color: #4f46e5;
-            }
-            .cursor-outline {
-                width: 40px; height: 40px;
-                border: 2px solid rgba(79, 70, 229, 0.5);
-                transition: width 0.2s, height 0.2s, background-color 0.2s;
-            }
-            body:hover .cursor-outline {
-                width: 50px; height: 50px;
-                background-color: rgba(79, 70, 229, 0.1);
-            }
-        }
-
-        /* Glassmorphism Classes */
-        .glass {
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
-        }
-        .dark .glass {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-        }
-
-        /* Hover Effects */
-        .hover-lift {
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-        }
-        .hover-lift:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.3);
-        }
-
-        /* Neumorphism (Soft UI) */
-        .neo-btn {
-            background: #ffffff;
-            box-shadow:  5px 5px 10px #e6e6e6, -5px -5px 10px #ffffff;
-            transition: all 0.3s ease;
-        }
-        .neo-btn:active {
-            box-shadow: inset 5px 5px 10px #e6e6e6, inset -5px -5px 10px #ffffff;
-        }
-        .dark .neo-btn {
-            background: #1e293b;
-            box-shadow:  5px 5px 10px #151d2a, -5px -5px 10px #27354c;
-        }
-        .dark .neo-btn:active {
-            box-shadow: inset 5px 5px 10px #151d2a, inset -5px -5px 10px #27354c;
-        }
-
-        /* Text Gradient */
-        .text-gradient {
-            background: linear-gradient(to right, #4f46e5, #9333ea);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        /* Particle Canvas */
-        #particles-js {
+        .portal-ring-inner {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: 0;
+            width: 80px; height: 80px;
+            border: 2px solid transparent;
+            border-left-color: #00ff66;
+            border-right-color: #a600ff;
+            border-radius: 50%;
+            animation: spin-reverse 1s linear infinite;
         }
-
-        /* Masonry Gallery */
-        .masonry-grid {
-            column-count: 1;
-            column-gap: 1.5rem;
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
-        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
-        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
-        .masonry-item { break-inside: avoid; margin-bottom: 1.5rem; }
+        @keyframes spin-reverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-darkBg dark:text-slate-200 transition-colors duration-300 overflow-x-hidden">
+<body class="space-bg selection:bg-cyan-500/30 selection:text-white">
+
+    <!-- Scanlines retro overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Interactive Canvas background for Stars Hyperdrive (High Performance, No library needed) -->
+    <canvas id="starfieldCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- Preloader -->
     <div id="preloader">
-        <div class="loader-core"></div>
+        <div class="relative flex items-center justify-center mb-6">
+            <div class="portal-ring"></div>
+            <div class="portal-ring-inner"></div>
+            <div class="absolute text-xl font-bold tracking-widest text-cyan-400">KF</div>
+        </div>
+        <p class="text-sm font-bold text-slate-400 tracking-wider animate-pulse uppercase">التهيئة للقفز عبر الفضاء الفائق...</p>
     </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot hidden md:block"></div>
-    <div class="cursor-outline hidden md:block"></div>
+    <!-- Custom Cursor Nodes -->
+    <div class="cursor-blade hidden md:block" id="js-cursor-blade"></div>
+    <div class="cursor-hilt hidden md:block" id="js-cursor-hilt"></div>
 
-    <header class="fixed w-full top-0 z-50 glass transition-all duration-300" id="navbar">
+    <!-- Header Navigation -->
+    <header class="fixed w-full top-0 z-50 galactic-glass border-b border-cyan-500/15" id="navbar">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <!-- Logo -->
-            <a href="#" class="text-2xl font-black tracking-tighter flex items-center gap-2 relative z-10">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white shadow-lg">
+            <!-- Shorthand Logo with Galactic Aesthetics -->
+            <a href="#" class="text-2xl font-black tracking-tighter flex items-center gap-2 relative z-10 hover:scale-105 transition-transform" onclick="playSound('click')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#00ffff] to-[#00ff66] dark:from-[#ff003c] dark:to-[#a600ff] flex items-center justify-center text-black dark:text-white font-extrabold shadow-lg shadow-cyan-500/20">
                     KF
                 </div>
-                <span class="text-gradient">Tutorial</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-500 dark:to-purple-500 font-extrabold tracking-wider">TUTORIAL</span>
             </a>
 
-            <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-8 font-medium">
-                <a href="#home" class="hover:text-primary transition-colors">الرئيسية</a>
-                <a href="#about" class="hover:text-primary transition-colors">من نحن</a>
-                <a href="#services" class="hover:text-primary transition-colors">الخدمات</a>
-                <a href="#courses" class="hover:text-primary transition-colors">الدورات</a>
-                <a href="#contact" class="hover:text-primary transition-colors">اتصل بنا</a>
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 font-bold text-sm tracking-wide text-slate-300">
+                <a href="#home" class="hover:text-cyan-400 transition-colors flex items-center gap-1" onclick="playSound('hover')"><i class="fas fa-space-shuttle text-xs text-cyan-500"></i> الرئيسية</a>
+                <a href="#about" class="hover:text-cyan-400 transition-colors flex items-center gap-1" onclick="playSound('hover')"><i class="fas fa-jedi text-xs text-cyan-500"></i> الأكاديمية</a>
+                <a href="#holocrons" class="hover:text-cyan-400 transition-colors flex items-center gap-1" onclick="playSound('hover')"><i class="fas fa-cubes text-xs text-cyan-500"></i> الهولوكرونات</a>
+                <a href="#council" class="hover:text-cyan-400 transition-colors flex items-center gap-1" onclick="playSound('hover')"><i class="fas fa-users-cog text-xs text-cyan-500"></i> مجلس الجيدي</a>
+                <a href="#console" class="hover:text-cyan-400 transition-colors flex items-center gap-1" onclick="playSound('hover')"><i class="fas fa-terminal text-xs text-cyan-500"></i> كونسول المجرة</a>
+                <a href="#register" class="hover:text-cyan-400 transition-colors flex items-center gap-1" onclick="playSound('hover')"><i class="fas fa-user-plus text-xs text-cyan-500"></i> انضمام</a>
             </nav>
 
-            <!-- Actions -->
+            <!-- Galactic Utilities Toggle -->
             <div class="flex items-center gap-4 relative z-10">
-                <!-- Theme Toggle -->
-                <button id="themeToggle" class="p-2 rounded-full neo-btn text-xl text-slate-700 dark:text-slate-300">
-                    <i class="fas fa-moon dark:hidden"></i>
-                    <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                <!-- Sound Toggle -->
+                <button id="soundToggle" onclick="toggleGalacticSound()" class="p-2.5 rounded-full bg-slate-950/80 border border-cyan-500/30 text-cyan-400 hover:border-cyan-400 sound-pulse focus:outline-none transition-all" title="أصوات المجرة">
+                    <i class="fas fa-volume-up" id="soundIcon"></i>
+                </button>
+
+                <!-- Galactic Alliance Toggle: Light Side vs Dark Side -->
+                <button id="allianceToggle" onclick="toggleGalacticAlliance()" class="p-2.5 rounded-full bg-slate-950/80 border border-cyan-500/30 text-cyan-400 dark:text-red-500 dark:border-red-500/30 hover:scale-110 focus:outline-none transition-all" title="اختر جانب القوة">
+                    <i class="fas fa-sun dark:hidden" id="allianceIcon"></i>
+                    <i class="fas fa-moon hidden dark:block" id="allianceIconDark"></i>
                 </button>
                 
-                <a href="#courses" class="hidden md:block bg-gradient-to-r from-primary to-secondary text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-indigo-500/30 hover:scale-105 transition-transform">
-                    ابدأ الآن
+                <a href="#register" class="hidden md:block bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-600 dark:to-purple-600 text-black dark:text-white px-6 py-2.5 rounded-xl font-bold text-xs tracking-wider uppercase hover:scale-105 transition-transform" onclick="playSound('ignite')">
+                    ابدأ التدريب
                 </a>
 
-                <!-- Mobile Menu Button -->
-                <button id="mobileMenuBtn" class="md:hidden p-2 text-2xl">
+                <!-- Mobile Menu Launcher -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 text-2xl text-cyan-400 hover:text-cyan-300" onclick="playSound('click')">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </div>
         
-        <!-- Mobile Menu Overlay -->
-        <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 w-full glass border-t border-slate-200 dark:border-slate-800 flex flex-col p-6 gap-4 font-medium text-center shadow-2xl">
-            <a href="#home" class="py-2 hover:text-primary">الرئيسية</a>
-            <a href="#about" class="py-2 hover:text-primary">من نحن</a>
-            <a href="#services" class="py-2 hover:text-primary">الخدمات</a>
-            <a href="#courses" class="py-2 hover:text-primary">الدورات</a>
-            <a href="#contact" class="py-2 hover:text-primary">اتصل بنا</a>
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 w-full galactic-glass border-t border-cyan-500/20 flex flex-col p-6 gap-4 font-bold text-center shadow-2xl z-50">
+            <a href="#home" class="py-2 hover:text-cyan-400" onclick="toggleMobileMenu(); playSound('click')">الرئيسية</a>
+            <a href="#about" class="py-2 hover:text-cyan-400" onclick="toggleMobileMenu(); playSound('click')">الأكاديمية</a>
+            <a href="#holocrons" class="py-2 hover:text-cyan-400" onclick="toggleMobileMenu(); playSound('click')">بلورات المعرفة</a>
+            <a href="#council" class="py-2 hover:text-cyan-400" onclick="toggleMobileMenu(); playSound('click')">مجلس الجيدي</a>
+            <a href="#console" class="py-2 hover:text-cyan-400" onclick="toggleMobileMenu(); playSound('click')">لوحة التحكم</a>
+            <a href="#register" class="py-2 hover:text-cyan-400" onclick="toggleMobileMenu(); playSound('click')">بوابة الانتساب</a>
         </div>
     </header>
 
-    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-        <!-- Particles Background -->
-        <div id="particles-js"></div>
-        
-        <!-- Animated Blobs -->
-        <div class="absolute top-1/4 -right-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20 animate-blob"></div>
-        <div class="absolute top-1/3 -left-20 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 dark:opacity-20 animate-blob animation-delay-2000"></div>
-
+    <!-- MAIN SCI-FI HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 overflow-hidden z-10">
+        <div class="grid-lines"></div>
         <div class="container mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-            <div data-aos="fade-left" data-aos-duration="1000">
-                <div class="inline-block px-4 py-2 rounded-full glass text-sm font-bold text-primary dark:text-indigo-400 mb-6 border border-indigo-200 dark:border-indigo-800">
-                    <i class="fas fa-rocket ml-2"></i> مستقبل التكنولوجيا يبدأ من هنا
+            <!-- Left Narrative -->
+            <div class="text-right lg:text-right" id="hero-narrative">
+                <div class="inline-block px-4 py-2 rounded-full galactic-glass text-xs font-black text-cyan-400 dark:text-red-400 mb-6 border border-cyan-500/30 dark:border-red-500/30 shadow-lg animate-pulse">
+                    <i class="fas fa-galactic-republic ml-2"></i> القوة البرمجية قد استيقظت في كفرنجة
                 </div>
-                <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
-                    تعلم <span class="text-gradient">الذكاء الاصطناعي</span> والبرمجة الحديثة
+                <h1 class="text-4xl md:text-6xl font-black leading-tight mb-6 tracking-wide text-white">
+                    تعلّم لغة <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-500 dark:to-purple-500 title-glow">الذكاء الاصطناعي</span> وبناء النظم البرمجية المجريّة
                 </h1>
-                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-                    مركز KF Tutorial في مدينة كفرنجة. وجهتك الأولى لإتقان علوم الحاسوب، تطوير التطبيقات، وأحدث أدوات الذكاء الاصطناعي لبناء مستقبلك المهني.
+                <p class="text-base md:text-lg text-slate-300 mb-8 leading-relaxed max-w-xl">
+                    مرحباً بك في معهد <span class="text-cyan-400 font-extrabold">KF Tutorial</span> بمدينة كفرنجة العريقة. نحن هنا لنأخذ بيدك لتدريب قدراتك، ونسلّحك بأقوى لغات البرمجة الحديثة ونظم الذكاء الاصطناعي لتصبح فارساً في المجرة الرقمية.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <a href="#courses" class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-full font-bold shadow-xl shadow-indigo-500/40 hover:-translate-y-1 transition-all flex items-center gap-2">
-                        استعرض الدورات <i class="fas fa-arrow-left"></i>
+                    <a href="#holocrons" class="bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-600 dark:to-purple-600 text-black dark:text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-cyan-500/20 hover:-translate-y-1 transition-all flex items-center gap-2" onclick="playSound('ignite')">
+                        استعرض الهولوكرونات <i class="fas fa-arrow-left"></i>
                     </a>
-                    <a href="#about" class="px-8 py-4 rounded-full font-bold glass hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
-                        تعرف علينا
+                    <a href="#about" class="px-8 py-4 rounded-xl font-bold galactic-glass hover:bg-slate-900 transition-all text-white border border-cyan-500/20" onclick="playSound('click')">
+                        رسالتنا ومجلسنا
                     </a>
                 </div>
             </div>
-            
-            <!-- Hero Image/Graphic -->
-            <div class="relative" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">
-                <div class="relative rounded-3xl overflow-hidden glass p-4 border border-white/20 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&q=80" alt="Programming and AI" class="rounded-2xl w-full h-auto object-cover" loading="lazy">
+
+            <!-- Right Visual Hologram -->
+            <div class="relative flex justify-center items-center" id="hero-hologram">
+                <!-- Floating Neon Hologram Ring Grid -->
+                <div class="absolute w-72 h-72 border border-dashed border-cyan-500/20 dark:border-red-500/20 rounded-full animate-spin" style="animation-duration: 20s;"></div>
+                <div class="absolute w-80 h-80 border border-cyan-500/10 dark:border-red-500/10 rounded-full animate-spin-reverse" style="animation-duration: 15s;"></div>
+
+                <div class="relative rounded-3xl overflow-hidden galactic-glass p-3 border border-cyan-500/30 dark:border-red-500/30 shadow-2xl w-full max-w-md">
+                    <!-- High Fidelity technology picture (Unsplash modern Tech WebP) -->
+                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80" alt="Galactic Academy AI Training" class="rounded-2xl w-full h-auto object-cover opacity-80" loading="lazy">
                     
+                    <!-- Holographic Scanline Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-cyan-500/10 to-transparent pointer-events-none"></div>
+
                     <!-- Floating Badge -->
-                    <div class="absolute -bottom-6 -left-6 glass p-4 rounded-2xl flex items-center gap-4 shadow-xl animate-bounce" style="animation-duration: 3s;">
-                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl">
-                            <i class="fas fa-check"></i>
+                    <div class="absolute -bottom-4 -left-4 galactic-glass p-4 rounded-2xl flex items-center gap-3 shadow-xl border border-cyan-500/30">
+                        <div class="w-10 h-10 bg-cyan-400 dark:bg-red-500 rounded-full flex items-center justify-center text-black dark:text-white text-xl shadow-lg">
+                            <i class="fas fa-shield-halved"></i>
                         </div>
                         <div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400">نسبة التوظيف</p>
-                            <p class="font-bold text-xl">+85%</p>
+                            <p class="text-[10px] text-slate-400">رتبة فرسان الأكاديمية</p>
+                            <p class="font-extrabold text-sm text-white">Padawan to Jedi Knight</p>
                         </div>
                     </div>
                 </div>
@@ -290,740 +303,777 @@
         </div>
     </section>
 
-    <section id="about" class="py-24 relative">
+    <!-- SECTION ABOUT: THE ACADEMY MISSION -->
+    <section id="about" class="py-24 relative z-10">
+        <div class="grid-lines"></div>
         <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-black mb-4">من نحن</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black mb-4 tracking-wide text-white">ميثاق الأكاديمية ومجلس الجيدي</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-500 dark:to-purple-500 mx-auto rounded-full shadow-lg shadow-cyan-500/50"></div>
+                <p class="text-sm text-slate-400 mt-4 max-w-md mx-auto">رسالة الأكاديمية في بناء ونشر المعرفة المجريّة في عقول Padawans كفرنجة.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <!-- Vision -->
-                <div class="glass p-8 rounded-3xl hover-lift text-center" data-aos="fade-up" data-aos-delay="100">
-                    <div class="w-20 h-20 mx-auto bg-indigo-100 dark:bg-indigo-900/50 rounded-full flex items-center justify-center text-primary text-3xl mb-6">
+                <!-- Vision Card -->
+                <div class="galactic-glass p-8 rounded-3xl hover:-translate-y-2 transition-transform text-center relative border border-cyan-500/10" onclick="playSound('click')">
+                    <div class="w-16 h-16 mx-auto bg-cyan-950/50 rounded-full flex items-center justify-center text-cyan-400 text-2xl mb-6 shadow-inner border border-cyan-500/20">
                         <i class="fas fa-eye"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-4">الرؤية</h3>
-                    <p class="text-slate-600 dark:text-slate-400">
-                        أن نكون المركز الرائد في الأردن والمنطقة في إعداد وتأهيل الكوادر التقنية القادرة على قيادة التحول الرقمي وصناعة المستقبل.
+                    <h3 class="text-xl font-bold mb-4 text-white">رؤية الأكاديمية</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        تمكين الشباب في كفرنجة والأردن من امتلاك وتوجيه "القوة الرقمية" ليصبحوا رواد التكنولوجيا، وبناة نظم الذكاء الاصطناعي الأقوى في مجرتنا.
                     </p>
                 </div>
                 
-                <!-- Mission -->
-                <div class="glass p-8 rounded-3xl hover-lift text-center relative transform md:-translate-y-8" data-aos="fade-up" data-aos-delay="200">
-                    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 rounded-3xl"></div>
-                    <div class="w-20 h-20 mx-auto bg-purple-100 dark:bg-purple-900/50 rounded-full flex items-center justify-center text-secondary text-3xl mb-6 relative z-10">
-                        <i class="fas fa-bullseye"></i>
+                <!-- Mission Card -->
+                <div class="galactic-glass p-8 rounded-3xl hover:-translate-y-2 transition-transform text-center relative border border-green-500/20" onclick="playSound('click')">
+                    <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-green-500/5 rounded-3xl"></div>
+                    <div class="w-16 h-16 mx-auto bg-green-950/50 rounded-full flex items-center justify-center text-green-400 text-2xl mb-6 shadow-inner border border-green-500/20 relative z-10">
+                        <i class="fas fa-shuttle-space"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-4 relative z-10">الرسالة</h3>
-                    <p class="text-slate-600 dark:text-slate-400 relative z-10">
-                        تقديم برامج تدريبية احترافية تواكب أحدث التقنيات العالمية في مجالات البرمجة والذكاء الاصطناعي بأسلوب عملي وتطبيقي.
+                    <h3 class="text-xl font-bold mb-4 text-white relative z-10">الرسالة البرمجية</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed relative z-10">
+                        صياغة برامج تدريبية تدمج بين النظرية العميقة والتطبيق العملي المكثف، وبناء بيئة تفاعلية متطورة تحفز على الابتكار والاختراع المستمر.
                     </p>
                 </div>
 
-                <!-- Goals -->
-                <div class="glass p-8 rounded-3xl hover-lift text-center" data-aos="fade-up" data-aos-delay="300">
-                    <div class="w-20 h-20 mx-auto bg-blue-100 dark:bg-blue-900/50 rounded-full flex items-center justify-center text-blue-600 text-3xl mb-6">
-                        <i class="fas fa-flag-checkered"></i>
+                <!-- Goals Card -->
+                <div class="galactic-glass p-8 rounded-3xl hover:-translate-y-2 transition-transform text-center relative border border-cyan-500/10" onclick="playSound('click')">
+                    <div class="w-16 h-16 mx-auto bg-cyan-950/50 rounded-full flex items-center justify-center text-cyan-400 text-2xl mb-6 shadow-inner border border-cyan-500/20">
+                        <i class="fas fa-crown"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-4">الأهداف</h3>
-                    <p class="text-slate-600 dark:text-slate-400">
-                        سد الفجوة بين التعليم الأكاديمي وسوق العمل، تمكين الشباب المبدع في كفرنجة، وتوفير بيئة محفزة للابتكار التقني.
+                    <h3 class="text-xl font-bold mb-4 text-white">أهداف الجيدي</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        دفع عجلة التميز، وسد الفجوة بين الجانب التعليمي وسوق العمل الفعلي، لتصدير فرسان مبرمجين جاهزين لخوض غمار التوظيف وتأسيس الشركات الناشئة.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="services" class="py-24 bg-slate-100/50 dark:bg-slate-800/20">
+    <!-- THE HOLOCRON LIBRARY: DYNAMIC COURSE FILTER & SEARCH -->
+    <section id="holocrons" class="py-24 relative z-10">
+        <div class="grid-lines"></div>
         <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-black mb-4">خدماتنا التدريبية</h2>
-                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">مسارات متكاملة مصممة بعناية لتأهيلك لسوق العمل التقني بأعلى المعايير العالمية.</p>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black mb-4 tracking-wide text-white">بلورات الهولوكرون المعرفية</h2>
+                <p class="text-slate-400 text-sm max-w-xl mx-auto">ابحث واستعرض بلورات المعرفة (الدورات التدريبية) المتوهجة المتاحة في الأكاديمية.</p>
+                <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-500 dark:to-purple-500 mx-auto rounded-full mt-4 shadow-lg"></div>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
-                <!-- Service Items generated by JS/HTML dynamically for brevity -->
-                <!-- Service 1 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="50">
-                    <i class="fas fa-brain text-4xl text-primary mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">الذكاء الاصطناعي</h4>
+            <!-- Interactive Course Search & Filters -->
+            <div class="galactic-glass p-6 rounded-2xl mb-12 flex flex-col md:flex-row gap-4 justify-between items-center max-w-4xl mx-auto border border-cyan-500/25">
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2 justify-center" id="categoryFilters">
+                    <button onclick="filterCourses('all')" class="category-btn active px-4 py-2 rounded-xl text-xs font-bold border border-cyan-400/30 bg-cyan-400/10 text-cyan-400 hover:bg-cyan-400/20 transition-all">كل الهولوكرونات</button>
+                    <button onclick="filterCourses('ai')" class="category-btn px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 transition-all">نظم الذكاء الاصطناعي</button>
+                    <button onclick="filterCourses('web')" class="category-btn px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 transition-all">بناء الويب المتكامل</button>
+                    <button onclick="filterCourses('mobile')" class="category-btn px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 transition-all">برمجة تطبيقات المجرة</button>
                 </div>
-                <!-- Service 2 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="100">
-                    <i class="fas fa-laptop-code text-4xl text-blue-500 mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">تطوير الويب</h4>
-                </div>
-                <!-- Service 3 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="150">
-                    <i class="fab fa-android text-4xl text-green-500 mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">تطبيقات Android</h4>
-                </div>
-                <!-- Service 4 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="200">
-                    <i class="fab fa-apple text-4xl text-slate-800 dark:text-slate-200 mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">تطبيقات iOS</h4>
-                </div>
-                <!-- Service 5 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="250">
-                    <i class="fab fa-python text-4xl text-yellow-500 mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">Python</h4>
-                </div>
-                <!-- Service 6 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Google-flutter-logo.png" class="h-10 mx-auto mb-4 group-hover:scale-110 transition-transform grayscale group-hover:grayscale-0" alt="Flutter">
-                    <h4 class="font-bold text-sm">Flutter</h4>
-                </div>
-                <!-- Service 7 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="350">
-                    <i class="fab fa-react text-4xl text-blue-400 mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">React</h4>
-                </div>
-                <!-- Service 8 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="400">
-                    <i class="fab fa-laravel text-4xl text-red-500 mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">Laravel</h4>
-                </div>
-                <!-- Service 9 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="450">
-                    <i class="fab fa-node-js text-4xl text-green-600 mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">Node.js</h4>
-                </div>
-                <!-- Service 10 -->
-                <div class="glass p-6 rounded-2xl text-center hover-lift group" data-aos="zoom-in" data-aos-delay="500">
-                    <i class="fas fa-robot text-4xl text-teal-500 mb-4 group-hover:scale-110 transition-transform"></i>
-                    <h4 class="font-bold text-sm">ChatGPT & Prompts</h4>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="courses" class="py-24 relative overflow-hidden">
-        <!-- Decorative bg -->
-        <div class="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-900/20 via-transparent to-transparent -z-10"></div>
-        
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
-                <div>
-                    <h2 class="text-3xl md:text-5xl font-black mb-4">أبرز الدورات</h2>
-                    <p class="text-slate-600 dark:text-slate-400">استثمر في مستقبلك مع برامجنا التدريبية المعتمدة.</p>
-                </div>
-                <div class="mt-6 md:mt-0">
-                    <button class="bg-slate-200 dark:bg-slate-800 px-6 py-2 rounded-full font-bold hover:bg-primary hover:text-white transition-colors">
-                        عرض الكل
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="coursesGrid">
-                <!-- Courses injected via JS below to keep HTML clean, but I will put a few raw HTML ones as requested -->
                 
-                <!-- Course 1 -->
-                <div class="glass rounded-3xl overflow-hidden hover-lift flex flex-col h-full" data-aos="fade-up" data-aos-delay="100">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1627398225258-14f043d1438e?auto=format&fit=crop&w=600&q=80" alt="HTML CSS" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
-                        <div class="absolute top-4 right-4 bg-white/90 dark:bg-black/90 px-3 py-1 rounded-full text-xs font-bold text-primary backdrop-blur-sm">مبتدئ</div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold mb-2">تطوير الويب HTML & CSS</h3>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">أساسيات بناء واجهات المواقع الإلكترونية الحديثة والمتجاوبة.</p>
-                        
-                        <div class="grid grid-cols-2 gap-4 text-sm mb-6 mt-auto">
-                            <div class="flex items-center gap-2"><i class="far fa-clock text-primary"></i> 40 ساعة</div>
-                            <div class="flex items-center gap-2"><i class="far fa-calendar text-primary"></i> 4 أسابيع</div>
-                        </div>
-                        
-                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-200 dark:border-slate-700">
-                            <div class="text-2xl font-black text-gradient">120 JOD</div>
-                            <button onclick="openRegister('HTML & CSS')" class="neo-btn px-4 py-2 rounded-lg font-bold text-sm hover:text-primary">احجز الآن</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Course 2 -->
-                <div class="glass rounded-3xl overflow-hidden hover-lift flex flex-col h-full" data-aos="fade-up" data-aos-delay="200">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80" alt="React" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
-                        <div class="absolute top-4 right-4 bg-white/90 dark:bg-black/90 px-3 py-1 rounded-full text-xs font-bold text-blue-500 backdrop-blur-sm">متقدم</div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold mb-2">تطوير تطبيقات الويب React</h3>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">احتراف بناء تطبيقات الويب أحادية الصفحة باستخدام مكتبة React JS.</p>
-                        
-                        <div class="grid grid-cols-2 gap-4 text-sm mb-6 mt-auto">
-                            <div class="flex items-center gap-2"><i class="far fa-clock text-blue-500"></i> 60 ساعة</div>
-                            <div class="flex items-center gap-2"><i class="far fa-calendar text-blue-500"></i> 6 أسابيع</div>
-                        </div>
-                        
-                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-200 dark:border-slate-700">
-                            <div class="text-2xl font-black text-gradient">250 JOD</div>
-                            <button onclick="openRegister('React')" class="neo-btn px-4 py-2 rounded-lg font-bold text-sm hover:text-primary">احجز الآن</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Course 3 -->
-                <div class="glass rounded-3xl overflow-hidden hover-lift flex flex-col h-full relative" data-aos="fade-up" data-aos-delay="300">
-                    <!-- Ribbon -->
-                    <div class="absolute -left-12 top-6 bg-gradient-to-r from-pink-500 to-rose-500 text-white px-12 py-1 -rotate-45 z-10 font-bold text-sm shadow-lg">الأكثر طلباً</div>
-                    
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80" alt="Machine Learning" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
-                        <div class="absolute top-4 right-4 bg-white/90 dark:bg-black/90 px-3 py-1 rounded-full text-xs font-bold text-secondary backdrop-blur-sm">خبير</div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold mb-2">Machine Learning (تعلم الآلة)</h3>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">بناء نماذج الذكاء الاصطناعي وتدريب الخوارزميات باستخدام Python.</p>
-                        
-                        <div class="grid grid-cols-2 gap-4 text-sm mb-6 mt-auto">
-                            <div class="flex items-center gap-2"><i class="far fa-clock text-secondary"></i> 80 ساعة</div>
-                            <div class="flex items-center gap-2"><i class="far fa-calendar text-secondary"></i> 8 أسابيع</div>
-                        </div>
-                        
-                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-200 dark:border-slate-700">
-                            <div class="text-2xl font-black text-gradient">450 JOD</div>
-                            <button onclick="openRegister('Machine Learning')" class="bg-gradient-to-r from-primary to-secondary text-white px-4 py-2 rounded-lg font-bold text-sm shadow-lg hover:scale-105 transition-transform">احجز الآن</button>
-                        </div>
-                    </div>
+                <!-- Search Input with Neon styling -->
+                <div class="relative w-full md:w-64">
+                    <input type="text" id="courseSearchInput" onkeyup="searchCourses()" placeholder="ابحث في بلورات المعرفة..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border border-cyan-500/30 focus:outline-none focus:border-cyan-400 text-white text-xs placeholder-slate-500 transition-all">
+                    <i class="fas fa-search absolute left-3.5 top-3.5 text-cyan-500/60 text-xs"></i>
                 </div>
             </div>
-            
-            <!-- Generate rest of courses via script to save space but maintain quality -->
-            <div id="moreCoursesContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8 hidden">
-                <!-- Injected via JS -->
-            </div>
-            <div class="text-center mt-10">
-                 <button id="loadMoreCoursesBtn" class="glass px-8 py-3 rounded-full font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                    تحميل المزيد من الدورات <i class="fas fa-chevron-down ml-2"></i>
-                 </button>
+
+            <!-- Dynamic Courses Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto" id="coursesGrid">
+                <!-- Inserted Dynamically via highly optimized script below -->
             </div>
         </div>
     </section>
 
-    <section class="py-20 bg-gradient-to-br from-indigo-900 to-purple-900 text-white relative overflow-hidden">
-        <!-- Overlay pattern -->
-        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'#ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+    <!-- GALACTIC STATS COUNTERS -->
+    <section class="py-20 bg-gradient-to-br from-slate-950 to-slate-900 border-y border-cyan-500/20 text-white relative z-10 overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'#00ffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
         
         <div class="container mx-auto px-6 relative z-10">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" id="statsSection">
-                <div data-aos="zoom-in" data-aos-delay="100">
-                    <div class="text-5xl font-black mb-2 flex justify-center items-center gap-1">
+                <div class="galactic-glass p-6 rounded-2xl border border-cyan-500/10">
+                    <div class="text-4xl font-extrabold mb-2 text-cyan-400 flex justify-center items-center gap-1">
                         +<span class="counter-value" data-target="2500">0</span>
                     </div>
-                    <p class="text-indigo-200 font-medium text-lg">متدرب خريج</p>
+                    <p class="text-slate-400 font-bold text-xs tracking-wide">Padawans خريجين</p>
                 </div>
-                <div data-aos="zoom-in" data-aos-delay="200">
-                    <div class="text-5xl font-black mb-2 flex justify-center items-center gap-1">
+                <div class="galactic-glass p-6 rounded-2xl border border-cyan-500/10">
+                    <div class="text-4xl font-extrabold mb-2 text-cyan-400 flex justify-center items-center gap-1">
                         +<span class="counter-value" data-target="120">0</span>
                     </div>
-                    <p class="text-indigo-200 font-medium text-lg">دورة تدريبية</p>
+                    <p class="text-slate-400 font-bold text-xs tracking-wide">بلورة هولوكرون تدريبية</p>
                 </div>
-                <div data-aos="zoom-in" data-aos-delay="300">
-                    <div class="text-5xl font-black mb-2 flex justify-center items-center gap-1">
+                <div class="galactic-glass p-6 rounded-2xl border border-cyan-500/10">
+                    <div class="text-4xl font-extrabold mb-2 text-cyan-400 flex justify-center items-center gap-1">
                         +<span class="counter-value" data-target="35">0</span>
                     </div>
-                    <p class="text-indigo-200 font-medium text-lg">مدرب خبير</p>
+                    <p class="text-slate-400 font-bold text-xs tracking-wide">أسياد جيدي (مدربين)</p>
                 </div>
-                <div data-aos="zoom-in" data-aos-delay="400">
-                    <div class="text-5xl font-black mb-2 flex justify-center items-center gap-1">
+                <div class="galactic-glass p-6 rounded-2xl border border-cyan-500/10">
+                    <div class="text-4xl font-extrabold mb-2 text-cyan-400 flex justify-center items-center gap-1">
                         %<span class="counter-value" data-target="98">0</span>
                     </div>
-                    <p class="text-indigo-200 font-medium text-lg">رضا العملاء</p>
+                    <p class="text-slate-400 font-bold text-xs tracking-wide">نسبة رضا فرسان التحالف</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="py-24" id="gallery">
+    <!-- SECTION: THE JEDI COUNCIL (INSTRUCTORS) -->
+    <section id="council" class="py-24 relative z-10">
+        <div class="grid-lines"></div>
         <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-black mb-4">معرض الصور</h2>
-                <p class="text-slate-600 dark:text-slate-400">نظرة من الداخل على بيئة التدريب المجهزة بأحدث التقنيات.</p>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black mb-4 tracking-wide text-white">مجلس الجيدي الاستشاري (المدربون)</h2>
+                <p class="text-slate-400 text-sm max-w-md mx-auto">تعرّف على نخبة أسياد الجيدي (Jedi Masters) الذين سيرافقونك في رحلتك البرمجية لتطوير مهاراتك.</p>
+                <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-500 dark:to-purple-500 mx-auto rounded-full mt-4 shadow-lg"></div>
             </div>
-            
-            <div class="masonry-grid">
-                <div class="masonry-item rounded-2xl overflow-hidden glass hover-lift" data-aos="fade-up">
-                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="Training Lab" class="w-full h-auto object-cover rounded-xl" loading="lazy">
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Instructor 1 -->
+                <div class="galactic-glass p-6 rounded-3xl border border-cyan-500/15 text-center hover-lift" onclick="playSound('click')">
+                    <div class="relative w-28 h-28 mx-auto mb-6">
+                        <img src="https://ui-avatars.com/api/?name=Jedi+Master+Anas&background=00ffff&color=000&size=150" alt="Master Anas" class="rounded-full w-full h-full object-cover border-2 border-cyan-400 p-1">
+                        <div class="absolute bottom-1 right-1 w-6 h-6 bg-cyan-400 rounded-full flex items-center justify-center text-black text-xs" title="Force Rank"><i class="fas fa-jedi"></i></div>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">سيد الجيدي: أنس شويات</h3>
+                    <p class="text-cyan-400 text-xs font-bold mb-4 uppercase">Master of AI & Machine Learning</p>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-6">خبير متمرس في بناء وتطوير نماذج الذكاء الاصطناعي وتطبيقات البيانات الكبيرة لأكثر من 10 سنوات.</p>
+                    <div class="flex justify-center gap-3 text-slate-400">
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-github"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-twitter"></i></a>
+                    </div>
                 </div>
-                <div class="masonry-item rounded-2xl overflow-hidden glass hover-lift" data-aos="fade-up">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Students Collaboration" class="w-full h-auto object-cover rounded-xl" loading="lazy">
+
+                <!-- Instructor 2 -->
+                <div class="galactic-glass p-6 rounded-3xl border border-cyan-500/15 text-center hover-lift" onclick="playSound('click')">
+                    <div class="relative w-28 h-28 mx-auto mb-6">
+                        <img src="https://ui-avatars.com/api/?name=Master+Rami&background=00ff66&color=000&size=150" alt="Master Rami" class="rounded-full w-full h-full object-cover border-2 border-green-400 p-1">
+                        <div class="absolute bottom-1 right-1 w-6 h-6 bg-green-400 rounded-full flex items-center justify-center text-black text-xs" title="Force Rank"><i class="fas fa-jedi"></i></div>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">سيد الجيدي: رامي الزغول</h3>
+                    <p class="text-green-400 text-xs font-bold mb-4 uppercase">Fullstack Sentinel Master</p>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-6">مهندس برمجيات رائد متخصص في تطوير وبناء تطبيقات الويب المتكاملة عالية الأداء والحوسبة السحابية.</p>
+                    <div class="flex justify-center gap-3 text-slate-400">
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-github"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-twitter"></i></a>
+                    </div>
                 </div>
-                <div class="masonry-item rounded-2xl overflow-hidden glass hover-lift" data-aos="fade-up">
-                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" alt="AI Devices" class="w-full h-auto object-cover rounded-xl" loading="lazy">
-                </div>
-                <div class="masonry-item rounded-2xl overflow-hidden glass hover-lift" data-aos="fade-up">
-                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Programming Setup" class="w-full h-auto object-cover rounded-xl" loading="lazy">
-                </div>
-                <div class="masonry-item rounded-2xl overflow-hidden glass hover-lift" data-aos="fade-up">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=600&q=80" alt="Lecture" class="w-full h-auto object-cover rounded-xl" loading="lazy">
+
+                <!-- Instructor 3 -->
+                <div class="galactic-glass p-6 rounded-3xl border border-cyan-500/15 text-center hover-lift" onclick="playSound('click')">
+                    <div class="relative w-28 h-28 mx-auto mb-6">
+                        <img src="https://ui-avatars.com/api/?name=Master+Laith&background=ff003c&color=fff&size=150" alt="Master Laith" class="rounded-full w-full h-full object-cover border-2 border-red-500 p-1">
+                        <div class="absolute bottom-1 right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white text-xs" title="Force Rank"><i class="fas fa-jedi"></i></div>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">سيد الجيدي: ليث فريحات</h3>
+                    <p class="text-red-500 text-xs font-bold mb-4 uppercase">Galactic Mobile Dev Guru</p>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-6">مطور تطبيقات جوال محترف خبير في أطر العمل المتعددة الأنظمة مثل Flutter و React Native لأكثر من 7 سنوات.</p>
+                    <div class="flex justify-center gap-3 text-slate-400">
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-github"></i></a>
+                        <a href="#" class="hover:text-cyan-400 transition-colors"><i class="fab fa-twitter"></i></a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="py-24 bg-slate-100/50 dark:bg-slate-800/20">
+    <!-- COOPERATIVE PARTNERS (GUILDS) SECTION -->
+    <section class="py-16 bg-slate-950/40 relative z-10 border-t border-cyan-500/10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-xs font-black tracking-widest text-cyan-400 uppercase mb-8">شركاء النجاح وتحالف المجرة التقني</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-60">
+                <div class="text-slate-400 font-black tracking-widest hover:text-cyan-400 hover:opacity-100 transition-all text-sm flex items-center gap-2"><i class="fab fa-google"></i> GOOGLE FOR ACADEMICS</div>
+                <div class="text-slate-400 font-black tracking-widest hover:text-cyan-400 hover:opacity-100 transition-all text-sm flex items-center gap-2"><i class="fab fa-microsoft"></i> MICROSOFT CLOUD</div>
+                <div class="text-slate-400 font-black tracking-widest hover:text-cyan-400 hover:opacity-100 transition-all text-sm flex items-center gap-2"><i class="fab fa-aws"></i> AWS ALLIANCE</div>
+                <div class="text-slate-400 font-black tracking-widest hover:text-cyan-400 hover:opacity-100 transition-all text-sm flex items-center gap-2"><i class="fab fa-github"></i> GITHUB GUILD</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DYNAMIC GALACTIC CONSOLE & HOLOGRAM ID CARD GENERATOR -->
+    <section id="console" class="py-24 relative z-10">
+        <div class="grid-lines"></div>
         <div class="container mx-auto px-6">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-black mb-4">آراء المتدربين</h2>
-                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-black mb-4 tracking-wide text-white">لوحة تحكم كونسول المجرة</h2>
+                <p class="text-slate-400 text-sm max-w-xl mx-auto">سجل في إحدى الدورات أدناه أولاً لإنشاء وطباعة بطاقة هوية الجيدي الرقمية الخاصة بك مجاناً وتحديث رتبتك في الكونسول مباشرة!</p>
+                <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-500 dark:to-purple-500 mx-auto rounded-full mt-4 shadow-lg"></div>
             </div>
 
-            <!-- Swiper -->
-            <div class="swiper testimonialsSwiper pb-12" data-aos="fade-up" data-aos-delay="200">
-                <div class="swiper-wrapper">
-                    <!-- Slide 1 -->
-                    <div class="swiper-slide">
-                        <div class="glass p-8 rounded-3xl h-full relative">
-                            <i class="fas fa-quote-right text-6xl text-primary/10 absolute top-4 left-4"></i>
-                            <div class="flex items-center gap-4 mb-6">
-                                <img src="https://ui-avatars.com/api/?name=Ahmad&background=random&color=fff" alt="User" class="w-16 h-16 rounded-full border-2 border-primary">
-                                <div>
-                                    <h4 class="font-bold text-lg">أحمد عبدالله</h4>
-                                    <p class="text-sm text-slate-500">مطور ويب - خريج React</p>
-                                </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-start max-w-5xl mx-auto">
+                <!-- Registered Padawans Terminal Console -->
+                <div class="galactic-glass p-8 rounded-3xl border border-cyan-500/20">
+                    <div class="flex items-center justify-between mb-6 border-b border-cyan-500/20 pb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            <span class="text-xs font-mono text-cyan-400 ml-2">Console Terminal v2.5</span>
+                        </div>
+                        <button onclick="clearPadawans()" class="text-[10px] text-red-400 hover:text-red-300 font-bold border border-red-500/20 px-2 py-1 rounded bg-red-950/20">تصفير السجلات</button>
+                    </div>
+
+                    <!-- Holographic Terminal Output -->
+                    <div class="bg-slate-950/90 rounded-2xl p-4 font-mono text-xs text-green-400 border border-cyan-500/20 max-h-[250px] overflow-y-auto space-y-2" id="consoleOutput">
+                        <p class="text-slate-500">// جاري تحميل قائمة الـ Padawans المستجدين في كفرنجة...</p>
+                        <p class="text-cyan-400">>> القوة متصلة بنجاح.</p>
+                    </div>
+                </div>
+
+                <!-- Live Holographic Jedi ID Card Generator Display -->
+                <div class="flex flex-col items-center justify-center">
+                    <p class="text-xs font-bold text-slate-400 mb-4 tracking-wider uppercase"><i class="fas fa-id-badge text-cyan-400"></i> نموذج بطاقة هوية الجيدي التفاعلية الخاصة بك</p>
+
+                    <!-- ID Card UI with holographic neon layout -->
+                    <div class="w-full max-w-sm galactic-glass rounded-3xl p-6 border-2 border-cyan-400 shadow-2xl relative overflow-hidden" id="jediIdCard">
+                        <!-- Futuristic Background design elements -->
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-400/5 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-8 -left-8 w-24 h-24 bg-green-400/5 rounded-full blur-xl"></div>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/5 to-transparent pointer-events-none"></div>
+
+                        <!-- Card Header -->
+                        <div class="flex justify-between items-center border-b border-cyan-500/20 pb-4 mb-4">
+                            <div class="text-right">
+                                <h4 class="text-xs font-black text-slate-400 uppercase tracking-widest">JEDI ACADEMY ID</h4>
+                                <h3 class="text-sm font-extrabold text-white">أكاديمية KF المجرة</h3>
                             </div>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                                "تجربة رائعة جداً! مركز KF Tutorial قدم لي المعرفة العملية التي كنت أبحث عنها. المدربون خبراء والبيئة التدريبية ممتازة وتساعد على التركيز والابداع."
-                            </p>
-                            <div class="flex text-yellow-400 mt-4 text-sm gap-1">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 to-green-400 flex items-center justify-center text-black font-black text-xs">KF</div>
+                        </div>
+
+                        <!-- Card Body (Photo & Info) -->
+                        <div class="flex gap-4 items-center">
+                            <div class="relative shrink-0">
+                                <div class="w-20 h-20 bg-slate-900 border border-cyan-500/40 rounded-xl flex items-center justify-center text-3xl text-cyan-400 overflow-hidden relative shadow-inner">
+                                    <i class="fas fa-user-astronaut" id="idCardAvatar"></i>
+                                </div>
+                                <div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center text-black text-[9px]"><i class="fas fa-check"></i></div>
+                            </div>
+
+                            <!-- Info fields -->
+                            <div class="space-y-1.5 text-right flex-grow">
+                                <p class="text-[9px] text-slate-400 uppercase">الاسم الكامل / FULL NAME</p>
+                                <p class="text-sm font-black text-white" id="idCardName">زائر المجرة الكريم</p>
+
+                                <div class="grid grid-cols-2 gap-2 mt-2">
+                                    <div>
+                                        <p class="text-[8px] text-slate-400 uppercase">الرتبة / RANK</p>
+                                        <p class="text-[10px] font-bold text-cyan-400" id="idCardRank">Padawan (مبتدئ)</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[8px] text-slate-400 uppercase">بلورة الهولوكرون</p>
+                                        <p class="text-[10px] font-bold text-green-400" id="idCardCourse">تصفح للتسجيل</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <!-- Slide 2 -->
-                    <div class="swiper-slide">
-                        <div class="glass p-8 rounded-3xl h-full relative">
-                            <i class="fas fa-quote-right text-6xl text-secondary/10 absolute top-4 left-4"></i>
-                            <div class="flex items-center gap-4 mb-6">
-                                <img src="https://ui-avatars.com/api/?name=Sara&background=random&color=fff" alt="User" class="w-16 h-16 rounded-full border-2 border-secondary">
-                                <div>
-                                    <h4 class="font-bold text-lg">سارة محمد</h4>
-                                    <p class="text-sm text-slate-500">محللة بيانات - خريجة Python</p>
-                                </div>
-                            </div>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                                "محتوى دورة بايثون وعلوم البيانات كان بمستوى عالمي. استطعت اجتياز مقابلة عمل فنية بفضل التطبيقات العملية التي قمنا بها خلال الدورة. شكراً لكم!"
-                            </p>
-                            <div class="flex text-yellow-400 mt-4 text-sm gap-1">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Slide 3 -->
-                    <div class="swiper-slide">
-                        <div class="glass p-8 rounded-3xl h-full relative">
-                            <i class="fas fa-quote-right text-6xl text-primary/10 absolute top-4 left-4"></i>
-                            <div class="flex items-center gap-4 mb-6">
-                                <img src="https://ui-avatars.com/api/?name=Omar&background=random&color=fff" alt="User" class="w-16 h-16 rounded-full border-2 border-primary">
-                                <div>
-                                    <h4 class="font-bold text-lg">عمر خالد</h4>
-                                    <p class="text-sm text-slate-500">مهندس AI - خريج Machine Learning</p>
-                                </div>
-                            </div>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                                "لم أتوقع وجود مركز بهذا المستوى المتقدم في كفرنجة. دورة الذكاء الاصطناعي شاملة وتغطي أحدث الخوارزميات. فخور بكوني أحد الخريجين."
-                            </p>
-                            <div class="flex text-yellow-400 mt-4 text-sm gap-1">
-                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+
+                        <!-- Card Footer (Barcode & Registration Date) -->
+                        <div class="flex justify-between items-center border-t border-cyan-500/20 pt-4 mt-4 text-[9px] text-slate-400 font-mono">
+                            <span id="idCardDate">DATE: -- / -- / ----</span>
+                            <div class="text-left">
+                                <p class="tracking-widest">||| | || ||| | ||| |||</p>
+                                <span class="text-[7px]" id="idCardSerial">SN: KF-STW-99882</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="swiper-pagination mt-8"></div>
             </div>
         </div>
     </section>
 
-    <section class="py-24" id="faq">
+    <!-- INTERACTIVE ANTICIPATION / REGISTRATION FORM -->
+    <section id="register" class="py-24 relative z-10 bg-slate-950/20">
+        <div class="grid-lines"></div>
         <div class="container mx-auto px-6 max-w-4xl">
-            <div class="text-center mb-16" data-aos="fade-up">
-                <h2 class="text-3xl md:text-5xl font-black mb-4">الأسئلة الشائعة</h2>
-            </div>
-
-            <div class="space-y-4">
-                <!-- Accordion Item 1 -->
-                <div class="glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
-                    <button class="faq-btn w-full px-6 py-4 text-right font-bold text-lg flex justify-between items-center hover:text-primary transition-colors focus:outline-none">
-                        هل الدورات تشمل شهادات معتمدة؟
-                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6 bg-slate-50/50 dark:bg-slate-900/50">
-                        <p class="py-4 text-slate-600 dark:text-slate-400">نعم، جميع الدورات التي نقدمها في KF Tutorial تنتهي بحصول المتدرب على شهادة معتمدة بعد اجتياز المشروع النهائي بنجاح.</p>
-                    </div>
-                </div>
+            <div class="galactic-glass p-8 md:p-12 rounded-3xl border border-cyan-500/35 relative overflow-hidden" id="registrationFormContainer">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-bl-full pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-green-400/5 rounded-tr-full pointer-events-none"></div>
                 
-                <!-- Accordion Item 2 -->
-                <div class="glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
-                    <button class="faq-btn w-full px-6 py-4 text-right font-bold text-lg flex justify-between items-center hover:text-primary transition-colors focus:outline-none">
-                        هل أحتاج إلى خبرة سابقة للتسجيل في دورات البرمجة؟
-                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6 bg-slate-50/50 dark:bg-slate-900/50">
-                        <p class="py-4 text-slate-600 dark:text-slate-400">لدينا مسارات تبدأ من الصفر (للمبتدئين) ومسارات متقدمة. يمكنك اختيار الدورة المناسبة لمستواك، ومرشدونا متواجدون لتوجيهك.</p>
-                    </div>
-                </div>
+                <h3 class="text-3xl font-black text-white mb-2 tracking-wide">بوابة الانتساب لأكاديمية الجيدي</h3>
+                <p class="text-slate-400 text-sm mb-8">اختر بلورة الهولوكرون المعرفية الخاصة بك، وسجل بياناتك فوراً ليتم تسجيلك وتعديل ملفك البرمجي.</p>
 
-                <!-- Accordion Item 3 -->
-                <div class="glass rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="300">
-                    <button class="faq-btn w-full px-6 py-4 text-right font-bold text-lg flex justify-between items-center hover:text-primary transition-colors focus:outline-none">
-                        أين يقع المركز بالتحديد؟
-                        <i class="fas fa-chevron-down transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out px-6 bg-slate-50/50 dark:bg-slate-900/50">
-                        <p class="py-4 text-slate-600 dark:text-slate-400">يقع المقر الرئيسي لمركز KF Tutorial في المملكة الأردنية الهاشمية - محافظة عجلون - مدينة كفرنجة. يمكنك الاطلاع على الخريطة في أسفل الصفحة.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <!-- Feedback alert node -->
+                <div id="formAlert" class="hidden p-4 mb-6 rounded-xl font-bold text-xs"></div>
 
-    <section id="contact" class="py-24 bg-slate-100/50 dark:bg-slate-800/20 relative">
-        <div class="container mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-12 items-start">
-                
-                <!-- Registration Form -->
-                <div class="glass p-8 md:p-12 rounded-3xl shadow-2xl relative overflow-hidden" data-aos="fade-left">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 rounded-bl-full -z-10"></div>
-                    <h3 class="text-3xl font-black mb-2">سجل الآن</h3>
-                    <p class="text-slate-500 mb-8">احجز مقعدك في الدورات القادمة وسنتواصل معك لتأكيد الحجز.</p>
-                    
-                    <!-- Alert Box (Hidden by default) -->
-                    <div id="formAlert" class="hidden p-4 mb-6 rounded-xl font-bold text-sm"></div>
-
-                    <form id="regForm" onsubmit="handleRegistration(event)" class="space-y-6">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-bold mb-2">الاسم الرباعي <span class="text-red-500">*</span></label>
-                                <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold mb-2">رقم الهاتف <span class="text-red-500">*</span></label>
-                                <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="07XXXXXXXX">
-                            </div>
-                        </div>
-                        
+                <form id="regForm" onsubmit="handleRegistration(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-bold mb-2">البريد الإلكتروني <span class="text-red-500">*</span></label>
-                            <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                            <label class="block text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">الاسم الرباعي الكامل <span class="text-red-500">*</span></label>
+                            <input type="text" id="name" required class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-cyan-500/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-cyan-400 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">رقم هاتف الاتصال بالمجرة <span class="text-red-500">*</span></label>
+                            <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-cyan-500/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-cyan-400 transition-all" placeholder="07XXXXXXXX">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">عنوان البريد الكوني <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-cyan-500/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-cyan-400 transition-all">
                         </div>
 
                         <div>
-                            <label class="block text-sm font-bold mb-2">الدورة المطلوبة <span class="text-red-500">*</span></label>
-                            <select id="courseSelect" required class="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all appearance-none">
-                                <option value="" disabled selected>اختر الدورة...</option>
+                            <label class="block text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">بلورة الهولوكرون المعرفية المطلوبة <span class="text-red-500">*</span></label>
+                            <select id="courseSelect" required class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-cyan-500/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-cyan-400 transition-all appearance-none">
+                                <option value="" disabled selected>اختر الهولوكرون...</option>
                                 <option value="HTML & CSS">تطوير الويب HTML & CSS (120 دينار)</option>
-                                <option value="JavaScript">JavaScript (180 دينار)</option>
-                                <option value="React">React (250 دينار)</option>
-                                <option value="Flutter">Flutter (280 دينار)</option>
-                                <option value="Python">Python (200 دينار)</option>
-                                <option value="Laravel">Laravel (250 دينار)</option>
-                                <option value="Node.js">Node.js (250 دينار)</option>
-                                <option value="AI Fundamentals">AI Fundamentals (300 دينار)</option>
-                                <option value="Prompt Engineering">Prompt Engineering (220 دينار)</option>
-                                <option value="ChatGPT">ChatGPT للمطورين (240 دينار)</option>
-                                <option value="Machine Learning">Machine Learning (450 دينار)</option>
-                                <option value="Deep Learning">Deep Learning (500 دينار)</option>
-                                <option value="Data Science">Data Science (420 دينار)</option>
-                                <option value="AI Web Development">AI Web Development (550 دينار)</option>
-                                <option value="AI Mobile Apps">AI Mobile Apps (600 دينار)</option>
+                                <option value="React">تطوير تطبيقات الويب React (250 دينار)</option>
+                                <option value="Machine Learning">تعلم الآلة Machine Learning (450 دينار)</option>
+                                <option value="Flutter">تطوير تطبيقات Flutter (280 دينار)</option>
+                                <option value="Python">لغة بايثون وعلوم البيانات Python (200 دينار)</option>
+                                <option value="AI Fundamentals">أساسيات الذكاء الاصطناعي (300 دينار)</option>
+                                <option value="Prompt Engineering">هندسة الأوامر Prompt Engineering (220 دينار)</option>
                             </select>
                         </div>
-
-                        <div>
-                            <label class="block text-sm font-bold mb-2">رسالة إضافية (اختياري)</label>
-                            <textarea id="message" rows="3" class="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 transform hover:-translate-y-1 transition-all flex justify-center items-center gap-2">
-                            <span>تأكيد التسجيل</span> <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Contact Info & Map -->
-                <div class="space-y-8" data-aos="fade-right">
-                    <div class="glass p-8 rounded-3xl">
-                        <h3 class="text-2xl font-bold mb-6">معلومات التواصل</h3>
-                        <ul class="space-y-4">
-                            <li class="flex items-start gap-4">
-                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0"><i class="fas fa-map-marker-alt"></i></div>
-                                <div>
-                                    <p class="font-bold">العنوان</p>
-                                    <p class="text-slate-600 dark:text-slate-400 text-sm">الأردن، محافظة عجلون، مدينة كفرنجة، الشارع الرئيسي.</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0"><i class="fas fa-phone-alt"></i></div>
-                                <div>
-                                    <p class="font-bold">الهاتف</p>
-                                    <p class="text-slate-600 dark:text-slate-400 text-sm" dir="ltr">+962 7 XXXX XXXX</p>
-                                </div>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary shrink-0"><i class="fas fa-envelope"></i></div>
-                                <div>
-                                    <p class="font-bold">البريد الإلكتروني</p>
-                                    <p class="text-slate-600 dark:text-slate-400 text-sm">info@kftutorial.com</p>
-                                </div>
-                            </li>
-                        </ul>
                     </div>
 
-                    <!-- Google Maps Iframe (Coordinates for Kufranjah, Jordan approx 32.298, 35.719) -->
-                    <div class="glass p-2 rounded-3xl overflow-hidden h-[300px]">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26986.376884672323!2d35.69805904999999!3d32.2891391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151c77d6118d533f%3A0xb3bc8d8c368d14!2sKufranjah%2C%20Jordan!5e0!3m2!1sen!2sus!4v1716000000000!5m2!1sen!2sus" 
-                            width="100%" 
-                            height="100%" 
-                            style="border:0; border-radius: 1.25rem;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                    <div>
+                        <label class="block text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">رسالة إضافية لمجلس الجيدي (اختياري)</label>
+                        <textarea id="message" rows="3" class="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-cyan-500/30 text-white text-xs focus:outline-none focus:ring-1 focus:ring-cyan-400 transition-all"></textarea>
                     </div>
-                </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-cyan-400 to-green-400 dark:from-red-600 dark:to-purple-600 text-black dark:text-white py-4 rounded-xl font-bold text-sm shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/40 transform hover:-translate-y-1 transition-all flex justify-center items-center gap-2">
+                        <span>إرسال طلب الانتساب وتفعيل الهوية</span> <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
             </div>
         </div>
     </section>
 
-    <footer class="bg-darkBg text-slate-300 pt-20 pb-10 border-t border-slate-800">
+    <!-- THE GALACTIC ACADEMY FOOTER -->
+    <footer class="bg-slate-950 text-slate-300 pt-20 pb-10 border-t border-cyan-500/20 relative z-10">
         <div class="container mx-auto px-6">
             <div class="grid md:grid-cols-4 gap-12 mb-12">
-                <!-- Brand -->
+                <!-- Brand Info -->
                 <div class="col-span-1 md:col-span-2 lg:col-span-1">
-                    <a href="#" class="text-2xl font-black tracking-tighter flex items-center gap-2 mb-6">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white">KF</div>
-                        <span class="text-white">Tutorial</span>
+                    <a href="#" class="text-2xl font-black tracking-tighter flex items-center gap-2 mb-6" onclick="playSound('click')">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-400 to-green-400 flex items-center justify-center text-black font-black">KF</div>
+                        <span class="text-white font-extrabold tracking-wider">TUTORIAL</span>
                     </a>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
-                        مركز رائد في تعليم البرمجة والذكاء الاصطناعي في الأردن. نهدف إلى صناعة جيل تقني محترف قادر على المنافسة عالمياً.
+                    <p class="text-slate-400 text-xs leading-relaxed mb-6">
+                        المقر التدريبي الأول في مدينة كفرنجة لتدريس ومشاركة تقنيات البرمجة المتقدمة وحلول الذكاء الاصطناعي للمجتمعات والأجيال الصاعدة. لتكن القوة معك دائماً!
                     </p>
-                    <!-- Socials -->
                     <div class="flex gap-4">
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary transition-colors text-white"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 border border-cyan-500/20 flex items-center justify-center hover:bg-cyan-400 hover:text-black transition-colors text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 border border-cyan-500/20 flex items-center justify-center hover:bg-cyan-400 hover:text-black transition-colors text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 border border-cyan-500/20 flex items-center justify-center hover:bg-cyan-400 hover:text-black transition-colors text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-slate-900 border border-cyan-500/20 flex items-center justify-center hover:bg-cyan-400 hover:text-black transition-colors text-white"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
 
-                <!-- Links -->
+                <!-- Fast links -->
                 <div>
-                    <h4 class="text-white font-bold text-lg mb-6">روابط سريعة</h4>
-                    <ul class="space-y-3 text-sm">
-                        <li><a href="#home" class="hover:text-primary transition-colors">الرئيسية</a></li>
-                        <li><a href="#about" class="hover:text-primary transition-colors">من نحن</a></li>
-                        <li><a href="#services" class="hover:text-primary transition-colors">خدماتنا</a></li>
-                        <li><a href="#courses" class="hover:text-primary transition-colors">الدورات التدريبية</a></li>
-                        <li><a href="#gallery" class="hover:text-primary transition-colors">معرض الصور</a></li>
+                    <h4 class="text-white font-bold text-sm tracking-wider uppercase mb-6"><i class="fas fa-link text-cyan-400"></i> خريطة الفضاء</h4>
+                    <ul class="space-y-3 text-xs">
+                        <li><a href="#home" class="hover:text-cyan-400 transition-colors">الرئيسية للقفز</a></li>
+                        <li><a href="#about" class="hover:text-cyan-400 transition-colors">ميثاق الأكاديمية</a></li>
+                        <li><a href="#holocrons" class="hover:text-cyan-400 transition-colors">بلورات المعرفة</a></li>
+                        <li><a href="#council" class="hover:text-cyan-400 transition-colors">مجلس الجيدي</a></li>
+                        <li><a href="#console" class="hover:text-cyan-400 transition-colors">لوحة الكونسول</a></li>
                     </ul>
                 </div>
 
-                <!-- Courses -->
+                <!-- Best holocrons -->
                 <div>
-                    <h4 class="text-white font-bold text-lg mb-6">أبرز الدورات</h4>
-                    <ul class="space-y-3 text-sm">
-                        <li><a href="#" class="hover:text-primary transition-colors">دورة الذكاء الاصطناعي</a></li>
-                        <li><a href="#" class="hover:text-primary transition-colors">تطوير الويب الشامل</a></li>
-                        <li><a href="#" class="hover:text-primary transition-colors">برمجة تطبيقات Flutter</a></li>
-                        <li><a href="#" class="hover:text-primary transition-colors">علوم البيانات Data Science</a></li>
-                        <li><a href="#" class="hover:text-primary transition-colors">هندسة الأوامر Prompt Eng</a></li>
+                    <h4 class="text-white font-bold text-sm tracking-wider uppercase mb-6"><i class="fas fa-gem text-cyan-400"></i> أبرز الهولوكرونات</h4>
+                    <ul class="space-y-3 text-xs font-mono">
+                        <li><a href="#holocrons" onclick="filterCourses('ai')" class="hover:text-cyan-400 transition-colors">AI Machine Learning</a></li>
+                        <li><a href="#holocrons" onclick="filterCourses('web')" class="hover:text-cyan-400 transition-colors">Full Stack Web Dev</a></li>
+                        <li><a href="#holocrons" onclick="filterCourses('mobile')" class="hover:text-cyan-400 transition-colors">Flutter Mobile Apps</a></li>
+                        <li><a href="#holocrons" onclick="filterCourses('ai')" class="hover:text-cyan-400 transition-colors">Prompt Engineering</a></li>
                     </ul>
                 </div>
-                
-                <!-- Contact Mini -->
+
+                <!-- Galactic maps & details -->
                 <div>
-                    <h4 class="text-white font-bold text-lg mb-6">تواصل معنا</h4>
-                    <ul class="space-y-4 text-sm">
+                    <h4 class="text-white font-bold text-sm tracking-wider uppercase mb-6"><i class="fas fa-map-marker-alt text-cyan-400"></i> إحداثيات المقر كفرنجة</h4>
+                    <ul class="space-y-4 text-xs">
                         <li class="flex items-center gap-3">
-                            <i class="fas fa-map-marker-alt text-primary"></i> كفرنجة - الأردن
+                            <i class="fas fa-location-dot text-cyan-400"></i> كفرنجة - عجلون - الأردن
+                        </li>
+                        <li class="flex items-center gap-3" dir="ltr">
+                            <i class="fas fa-phone text-cyan-400"></i> +962 7 9123 4567
                         </li>
                         <li class="flex items-center gap-3">
-                            <i class="fas fa-phone-alt text-primary"></i> +962 7 0000 0000
-                        </li>
-                        <li class="flex items-center gap-3">
-                            <i class="fas fa-envelope text-primary"></i> info@kftutorial.com
+                            <i class="fas fa-envelope text-cyan-400"></i> registry@kftutorial.space
                         </li>
                     </ul>
                 </div>
             </div>
 
-            <!-- Copyright -->
-            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-500">
-                <p>&copy; <span id="year"></span> مركز KF Tutorial. جميع الحقوق محفوظة.</p>
+            <!-- Copyright and galactic agreements -->
+            <div class="border-t border-cyan-500/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+                <p>&copy; <span id="year"></span> أكاديمية KF Tutorial المجرة. جميع الحقوق برمجية محفوظة.</p>
                 <div class="flex gap-4 mt-4 md:mt-0">
-                    <a href="#" class="hover:text-white">سياسة الخصوصية</a>
-                    <a href="#" class="hover:text-white">الشروط والأحكام</a>
+                    <a href="#" class="hover:text-white">سياسة خصوصية الفضاء</a>
+                    <a href="#" class="hover:text-white">اتفاقية فرسان التحالف</a>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- HOLOGRAPHIC COURSE MODAL WINDOW -->
+    <div id="courseModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden">
+        <div class="w-full max-w-lg galactic-glass border-2 border-cyan-400 rounded-3xl p-6 md:p-8 relative overflow-hidden" id="modalContainer">
+            <!-- Neon backdrop effects -->
+            <div class="absolute -top-12 -right-12 w-32 h-32 bg-cyan-400/20 rounded-full blur-2xl"></div>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+            <button onclick="closeCourseModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full border border-cyan-500/20 flex items-center justify-center text-cyan-400 hover:border-cyan-400 transition-all focus:outline-none">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Hologram Scan Line -->
+            <div class="absolute inset-x-0 h-0.5 bg-cyan-400/20 shadow-[0_0_10px_#00ffff] animate-bounce" style="animation-duration: 4s;"></div>
+
+            <!-- Modal Content inside -->
+            <div id="modalContent" class="text-right">
+                <!-- Injected on demand from script -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts and Custom Sound Engines -->
+    <script src="sound.js"></script>
 
     <script>
         // Set Current Year
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // 1. Preloader Hide
+        // High Performance Course Data with WebP high fidelity coding images
+        const holocronsData = [
+            {
+                id: 'htmlcss',
+                category: 'web',
+                img: 'https://images.unsplash.com/photo-1627398225258-14f043d1438e?auto=format&fit=crop&w=600&q=80',
+                title: 'تطوير الويب الأساسي HTML & CSS',
+                desc: 'بناء واجهات الويب الرقمية المتجاوبة بأحدث المعايير المتوافقة مع أجهزة المجرة.',
+                hours: 40,
+                weeks: 4,
+                price: 120,
+                level: 'Padawan (مبتدئ)',
+                color: 'cyan',
+                details: 'المحور الأول: لغة ترميز الويب HTML5 وبنيتها الهيكلية. المحور الثاني: لغة التنسيق وتصميم الواجهات الأنيقة CSS3 وتخطيط Flexbox & Grid. المحور الثالث: أساسيات الاستجابة لكافة الشاشات ومبادئ الـ SEO وتجهيز الملفات لرفعها وتصديرها للمواقع الفعلية.'
+            },
+            {
+                id: 'react',
+                category: 'web',
+                img: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80',
+                title: 'تطوير تطبيقات الويب أحادية الصفحة React',
+                desc: 'بناء مواقع ديناميكية متكاملة الأركان باستخدام معمارية وبنية React JS المتوهجة.',
+                hours: 60,
+                weeks: 6,
+                price: 250,
+                level: 'Jedi Knight (متوسط)',
+                color: 'green',
+                details: 'المحور الأول: مفاهيم البرمجة الكائنية وتوابع JavaScript الحديثة ES6. المحور الثاني: بناء المكونات التفاعلية Components وإدارة الحالات الشاملة State management وإدارة التوجيه React Router. المحور الثالث: جلب البيانات من السيرفرات السحابية وتكامل النظم السحابية.'
+            },
+            {
+                id: 'ml',
+                category: 'ai',
+                img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&q=80',
+                title: 'تعلم الآلة والذكاء الاصطناعي Machine Learning',
+                desc: 'بناء خوارزميات الذكاء الاصطناعي، وتدريب النماذج الرياضية واستخراج التنبؤات بمساعدة بايثون.',
+                hours: 80,
+                weeks: 8,
+                price: 450,
+                level: 'Jedi Master (متقدم)',
+                color: 'red',
+                details: 'المحور الأول: مفاهيم وهياكل الجبر الخطي والاحتمالات الإحصائية لعلوم البيانات. المحور الثاني: خوارزميات التدريب الخاضع والغير خاضع للإشراف (Linear Regression, KNN, Decision Trees, K-Means). المحور الثالث: تدريب الشبكات العصبية وصناعة مخرجات الذكاء الاصطناعي.'
+            },
+            {
+                id: 'flutter',
+                category: 'mobile',
+                img: 'https://images.unsplash.com/photo-1617042375876-a13e36732a04?auto=format&fit=crop&w=600&q=80',
+                title: 'برمجة تطبيقات الأندرويد والآيفون بـ Flutter',
+                desc: 'تعلم لغة Dart وبناء تطبيقات جوال متألقة لأجهزة Android و iOS من شفرة برمجية واحدة.',
+                hours: 70,
+                weeks: 7,
+                price: 280,
+                level: 'Jedi Knight (متوسط)',
+                color: 'cyan',
+                details: 'المحور الأول: لغة البرمجة Dart وأساسيات التشييد والهيكلة. المحور الثاني: تصميم وتفصيل الـ Widgets وتخطيط تجربة المستخدم الفريدة وتصميم النوافذ المتعددة. المحور الثالث: الاتصال بقواعد البيانات السحابية Firebase وإدارة الحالات والرفع للـ Stores.'
+            },
+            {
+                id: 'python',
+                category: 'ai',
+                img: 'https://images.unsplash.com/photo-1526379095098-d400fd0bfce8?auto=format&fit=crop&w=600&q=80',
+                title: 'لغة بايثون وتأسيس علوم البيانات Python',
+                desc: 'احترف لغة بايثون المذهلة وطوعها في قراءة وتحليل البيانات وبناء التطبيقات الخدمية الذكية.',
+                hours: 50,
+                weeks: 5,
+                price: 200,
+                level: 'Padawan (مبتدئ)',
+                color: 'green',
+                details: 'المحور الأول: البنية القواعدية للغة بايثون وهياكل البيانات والتحكم والحلقات التكرارية. المحور الثاني: البرمجة غرضية التوجه OOP ومكتبات التعامل مع الملفات. المحور الثالث: مقدمة شاملة لمكتبات معالجة البيانات وتحليل الأرقام Pandas & NumPy وتوليد المخططات.'
+            },
+            {
+                id: 'prompt',
+                category: 'ai',
+                img: 'https://images.unsplash.com/photo-1655720828018-edd2daec9349?auto=format&fit=crop&w=600&q=80',
+                title: 'هندسة الأوامر وإرشاد النماذج Prompt Engineering',
+                desc: 'طريقة التفاعل المثالية مع نماذج اللغة الضخمة مثل ChatGPT للحصول على مخرجات برمجية متفوقة.',
+                hours: 30,
+                weeks: 3,
+                price: 220,
+                level: 'Jedi Knight (متوسط)',
+                color: 'red',
+                details: 'المحور الأول: فهم آلية عمل وتدريب المحولات التوليدية العميقة LLMs. المحور الثاني: صياغة أطر التوجيه الفعالة وسياقات المخرجات وصناعة المحاكاة المتخصصة. المحور الثالث: ربط وتطوير حلول ذكاء اصطناعي مخصصة للأعمال لزيادة الإنتاجية بمعدل 10x.'
+            }
+        ];
+
+        // 1. Interactive Hyperdrive/Starfield Background Animation
+        const canvas = document.getElementById('starfieldCanvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let numStars = 150;
+        let speed = 1.5;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createStar() {
+            return {
+                x: Math.random() * canvas.width - canvas.width / 2,
+                y: Math.random() * canvas.height - canvas.height / 2,
+                z: Math.random() * canvas.width,
+                color: Math.random() > 0.5 ? '#00ffff' : '#ffffff'
+            };
+        }
+
+        for (let i = 0; i < numStars; i++) {
+            stars.push(createStar());
+        }
+
+        function updateStars() {
+            ctx.fillStyle = '#03000a';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numStars; i++) {
+                let star = stars[i];
+                star.z -= speed;
+                if (star.z <= 0) {
+                    stars[i] = createStar();
+                    stars[i].z = canvas.width;
+                    continue;
+                }
+
+                let px = (star.x / star.z) * canvas.width * 0.8 + canvas.width / 2;
+                let py = (star.y / star.z) * canvas.height * 0.8 + canvas.height / 2;
+                let size = (1 - star.z / canvas.width) * 3;
+
+                if (px < 0 || px > canvas.width || py < 0 || py > canvas.height) {
+                    continue;
+                }
+
+                // Draw warp trail
+                let length = speed * 2;
+                ctx.beginPath();
+                ctx.strokeStyle = document.documentElement.classList.contains('dark') ? 'rgba(255, 0, 60, 0.4)' : 'rgba(0, 255, 255, 0.4)';
+                ctx.lineWidth = size / 2;
+                ctx.moveTo(px, py);
+                ctx.lineTo(px + (star.x / star.z) * length, py + (star.y / star.z) * length);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#ff003c' : star.color;
+                ctx.arc(px, py, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            requestAnimationFrame(updateStars);
+        }
+        updateStars();
+
+        // 2. Lightsaber Cursor tracking with high performance
+        const blade = document.getElementById('js-cursor-blade');
+        const hilt = document.getElementById('js-cursor-hilt');
+        let cursorX = -100, cursorY = -100;
+        let targetX = -100, targetY = -100;
+
+        if (window.matchMedia("(pointer: fine)").matches) {
+            window.addEventListener('mousemove', (e) => {
+                targetX = e.clientX;
+                targetY = e.clientY;
+            });
+
+            function updateCursor() {
+                // Smooth interpolation for fluid hover trail
+                cursorX += (targetX - cursorX) * 0.25;
+                cursorY += (targetY - cursorY) * 0.25;
+
+                blade.style.left = `${cursorX}px`;
+                blade.style.top = `${cursorY}px`;
+                hilt.style.left = `${cursorX}px`;
+                hilt.style.top = `${cursorY}px`;
+
+                requestAnimationFrame(updateCursor);
+            }
+            updateCursor();
+        }
+
+        // Hide preloader smoothly when content is ready
         window.addEventListener('load', () => {
             const preloader = document.getElementById('preloader');
             setTimeout(() => {
                 preloader.style.opacity = '0';
                 setTimeout(() => {
                     preloader.style.display = 'none';
-                }, 500);
-            }, 800); // Small delay to ensure smooth feel
+                }, 600);
+            }, 800);
         });
 
-        // 2. Custom Cursor
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        
-        if (window.matchMedia("(pointer: fine)").matches) {
-            window.addEventListener('mousemove', (e) => {
-                const posX = e.clientX;
-                const posY = e.clientY;
-                
-                cursorDot.style.left = `${posX}px`;
-                cursorDot.style.top = `${posY}px`;
-                
-                // Add slight delay to outline for cool effect
-                setTimeout(() => {
-                    cursorOutline.style.left = `${posX}px`;
-                    cursorOutline.style.top = `${posY}px`;
-                }, 50);
+        // Toggle Lightsaber Faction (Light Jedi / Dark Sith)
+        function toggleGalacticAlliance() {
+            document.documentElement.classList.toggle('dark');
+            playSound('ignite');
+        }
+
+        // Render Courses dynamically with filter capability
+        function renderCourses(dataToRender) {
+            const container = document.getElementById('coursesGrid');
+            if(!container) return;
+
+            let htmlContent = '';
+            if (dataToRender.length === 0) {
+                htmlContent = `
+                <div class="col-span-full text-center p-12 galactic-glass rounded-3xl border border-dashed border-cyan-500/20">
+                    <i class="fas fa-satellite-dish text-cyan-400 text-4xl mb-4 animate-pulse"></i>
+                    <p class="text-slate-400 font-bold font-mono">لم يتم العثور على أي بلورات معرفية مطابقة لبحثك في المجرة...</p>
+                </div>`;
+            } else {
+                dataToRender.forEach(course => {
+                    const shadowColor = course.color === 'red' ? 'rgba(255,0,60,0.3)' : (course.color === 'green' ? 'rgba(0,255,102,0.3)' : 'rgba(0,255,255,0.3)');
+                    const neonBorderClass = course.color === 'red' ? 'border-red-500/25 hover:border-red-500' : (course.color === 'green' ? 'border-green-500/25 hover:border-green-500' : 'border-cyan-500/25 hover:border-cyan-500');
+                    const textGradClass = course.color === 'red' ? 'from-red-400 to-purple-500' : (course.color === 'green' ? 'from-green-400 to-emerald-500' : 'from-cyan-400 to-blue-400');
+
+                    htmlContent += `
+                    <div class="galactic-glass rounded-3xl overflow-hidden flex flex-col h-full border ${neonBorderClass}" style="--primary-glow: ${shadowColor}" onclick="playSound('click')">
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="${course.img}" alt="${course.title}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110 opacity-85" loading="lazy">
+                            <div class="absolute top-4 right-4 bg-slate-950/90 px-3 py-1 rounded-full text-[10px] font-black text-cyan-400 border border-cyan-400/30 backdrop-blur-sm uppercase font-mono">${course.level}</div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-black text-white mb-2 leading-tight">${course.title}</h3>
+                                <p class="text-slate-400 text-xs mb-6 line-clamp-2 leading-relaxed">${course.desc}</p>
+                            </div>
+
+                            <div>
+                                <div class="grid grid-cols-2 gap-4 text-[11px] font-bold text-slate-400 mb-6 border-t border-cyan-500/10 pt-4">
+                                    <div class="flex items-center gap-2"><i class="far fa-clock text-cyan-400"></i> ${course.hours} ساعة تدريب</div>
+                                    <div class="flex items-center gap-2"><i class="far fa-calendar text-cyan-400"></i> ${course.weeks} أسابيع مجرة</div>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-4 border-t border-cyan-500/10">
+                                    <div class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r ${textGradClass}">${course.price} JOD</div>
+                                    <div class="flex gap-2">
+                                        <button onclick="openCourseDetails('${course.id}'); event.stopPropagation();" class="px-3 py-2 rounded-xl border border-cyan-500/20 text-xs font-bold text-slate-300 hover:border-cyan-400 hover:text-white transition-all bg-slate-950/40">التفاصيل</button>
+                                        <button onclick="openRegister('${course.title}'); event.stopPropagation();" class="bg-gradient-to-r from-cyan-400 to-green-400 text-black px-4 py-2 rounded-xl font-black text-xs hover:scale-105 transition-transform shadow-lg shadow-cyan-500/10">انتسب</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+            }
+            container.innerHTML = htmlContent;
+        }
+
+        // Filter functionality
+        function filterCourses(category) {
+            playSound('click');
+            // Toggle active styling
+            document.querySelectorAll('#categoryFilters button').forEach(btn => {
+                btn.className = "category-btn px-4 py-2 rounded-xl text-xs font-bold border border-cyan-500/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 transition-all";
             });
+            event.currentTarget.className = "category-btn active px-4 py-2 rounded-xl text-xs font-bold border border-cyan-400/30 bg-cyan-400/10 text-cyan-400 hover:bg-cyan-400/20 transition-all";
+
+            if (category === 'all') {
+                renderCourses(holocronsData);
+            } else {
+                const filtered = holocronsData.filter(c => c.category === category);
+                renderCourses(filtered);
+            }
         }
 
-        // 3. Navbar Glass Effect on Scroll
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('shadow-lg');
-                navbar.classList.replace('py-4', 'py-2');
-            } else {
-                navbar.classList.remove('shadow-lg');
-                navbar.classList.replace('py-2', 'py-4');
-            }
-        });
-
-        // 4. Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        // Close mobile menu on click
-        document.querySelectorAll('#mobileMenu a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // 5. Dark Mode Toggle
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        
-        // Check local storage or system preference
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            html.classList.add('dark');
-        } else {
-            html.classList.remove('dark');
+        // Search functionality
+        function searchCourses() {
+            const query = document.getElementById('courseSearchInput').value.toLowerCase();
+            const filtered = holocronsData.filter(course =>
+                course.title.toLowerCase().includes(query) ||
+                course.desc.toLowerCase().includes(query)
+            );
+            renderCourses(filtered);
         }
 
-        themeToggle.addEventListener('click', () => {
-            html.classList.toggle('dark');
-            if (html.classList.contains('dark')) {
-                localStorage.theme = 'dark';
-            } else {
-                localStorage.theme = 'light';
-            }
-        });
+        // Open detailed Course Holocron Modal
+        window.openCourseDetails = function(courseId) {
+            playSound('ignite');
+            const course = holocronsData.find(c => c.id === courseId);
+            if(!course) return;
 
-        // 6. Initialize AOS (Scroll Animations)
-        AOS.init({
-            once: true,
-            offset: 50,
-            duration: 800,
-            easing: 'ease-out-cubic',
-        });
+            const textGradClass = course.color === 'red' ? 'from-red-400 to-purple-500' : (course.color === 'green' ? 'from-green-400 to-emerald-500' : 'from-cyan-400 to-blue-400');
+            const shadowColor = course.color === 'red' ? '#ff003c' : (course.color === 'green' ? '#00ff66' : '#00ffff');
 
-        // 7. Initialize Swiper (Testimonials)
-        new Swiper(".testimonialsSwiper", {
-            slidesPerView: 1,
-            spaceBetween: 30,
-            loop: true,
-            autoplay: {
-                delay: 3500,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".swiper-pagination",
-                clickable: true,
-            },
-            breakpoints: {
-                768: {
-                    slidesPerView: 2,
-                },
-                1024: {
-                    slidesPerView: 3,
-                },
-            },
-        });
+            const contentHtml = `
+                <div class="inline-block px-3 py-1 rounded-full bg-slate-950/80 text-[9px] font-black text-cyan-400 border border-cyan-500/30 uppercase tracking-widest mb-4 font-mono">${course.level}</div>
+                <h3 class="text-2xl font-black text-white mb-4">${course.title}</h3>
 
-        // 8. Particles.js Configuration
-        particlesJS("particles-js", {
-            particles: {
-                number: { value: 60, density: { enable: true, value_area: 800 } },
-                color: { value: ["#4f46e5", "#9333ea", "#3b82f6"] },
-                shape: { type: "circle" },
-                opacity: { value: 0.5, random: false },
-                size: { value: 3, random: true },
-                line_linked: {
-                    enable: true,
-                    distance: 150,
-                    color: "#818cf8",
-                    opacity: 0.2,
-                    width: 1
-                },
-                move: {
-                    enable: true,
-                    speed: 2,
-                    direction: "none",
-                    random: false,
-                    straight: false,
-                    out_mode: "out",
-                    bounce: false,
-                }
-            },
-            interactivity: {
-                detect_on: "canvas",
-                events: {
-                    onhover: { enable: true, mode: "grab" },
-                    onclick: { enable: true, mode: "push" },
-                    resize: true
-                },
-                modes: {
-                    grab: { distance: 140, line_linked: { opacity: 0.5 } },
-                    push: { particles_nb: 4 }
-                }
-            },
-            retina_detect: true
-        });
+                <p class="text-slate-300 text-xs leading-relaxed mb-6 border-b border-cyan-500/10 pb-4">${course.desc}</p>
 
-        // 9. Animated Counters
+                <h4 class="text-xs font-black text-cyan-400 uppercase tracking-wider mb-3"><i class="fas fa-book-open ml-1"></i> الخطة الدراسية والمناهج المعتمدة:</h4>
+                <p class="text-slate-400 text-xs leading-relaxed mb-6 bg-slate-950/40 p-4 rounded-xl border border-cyan-500/10 font-sans">${course.details}</p>
+
+                <div class="grid grid-cols-3 gap-4 text-center text-xs font-mono border-t border-cyan-500/10 pt-4 mb-6">
+                    <div>
+                        <p class="text-[9px] text-slate-500">الزمن الكلي</p>
+                        <p class="font-extrabold text-cyan-400 mt-1">${course.hours} ساعة</p>
+                    </div>
+                    <div>
+                        <p class="text-[9px] text-slate-500">المدة الأسبوعية</p>
+                        <p class="font-extrabold text-cyan-400 mt-1">${course.weeks} أسابيع</p>
+                    </div>
+                    <div>
+                        <p class="text-[9px] text-slate-500">الرسوم المالية</p>
+                        <p class="font-extrabold text-green-400 mt-1">${course.price} JOD</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button onclick="closeCourseModal()" class="px-5 py-2.5 rounded-xl border border-cyan-500/10 text-xs font-bold text-slate-400 hover:text-white hover:border-cyan-500/30 transition-all bg-slate-950/20">إغلاق</button>
+                    <button onclick="closeCourseModal(); openRegister('${course.title}')" class="bg-gradient-to-r from-cyan-400 to-green-400 text-black px-6 py-2.5 rounded-xl font-black text-xs hover:scale-105 transition-transform shadow-lg shadow-cyan-500/10">سجل في هذا الهولوكرون الآن</button>
+                </div>
+            `;
+
+            document.getElementById('modalContent').innerHTML = contentHtml;
+            const modal = document.getElementById('courseModal');
+            modal.style.borderColor = shadowColor;
+            modal.classList.remove('hidden');
+        }
+
+        window.closeCourseModal = function() {
+            playSound('click');
+            document.getElementById('courseModal').classList.add('hidden');
+        }
+
+        // Animated Counters on Scroll Observer
         const counters = document.querySelectorAll('.counter-value');
-        const speed = 200; // Lower is faster
+        const speedMultiplier = 150;
 
         const animateCounters = () => {
             counters.forEach(counter => {
                 const updateCount = () => {
                     const target = +counter.getAttribute('data-target');
                     const count = +counter.innerText;
-                    const inc = target / speed;
+                    const inc = target / speedMultiplier;
 
                     if (count < target) {
                         counter.innerText = Math.ceil(count + inc);
@@ -1036,7 +1086,6 @@
             });
         };
 
-        // Intersection Observer for Counters
         const statsSection = document.getElementById('statsSection');
         let animated = false;
         const observer = new IntersectionObserver((entries) => {
@@ -1044,118 +1093,163 @@
                 animateCounters();
                 animated = true;
             }
-        }, { threshold: 0.5 });
+        }, { threshold: 0.4 });
         
         if(statsSection) observer.observe(statsSection);
 
-        // 10. FAQ Accordion Logic
-        const faqBtns = document.querySelectorAll('.faq-btn');
-        faqBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const content = btn.nextElementSibling;
-                const icon = btn.querySelector('i');
-                
-                // Toggle active state
-                const isOpen = content.style.maxHeight;
-                
-                // Close all others
-                document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = null);
-                document.querySelectorAll('.faq-btn i').forEach(i => i.style.transform = 'rotate(0deg)');
-                
-                if (!isOpen) {
-                    content.style.maxHeight = content.scrollHeight + "px";
-                    icon.style.transform = 'rotate(180deg)';
-                }
-            });
-        });
-
-        // 11. Select Course from Button click
+        // Prepopulate course selected
         window.openRegister = function(courseName) {
             const select = document.getElementById('courseSelect');
-            select.value = courseName;
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            if(select) {
+                // Find matching option
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value === courseName || select.options[i].text.includes(courseName)) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+            playSound('ignite');
         }
 
-        // 12. Form Validation & Submission Logic
+        // Form processing, saving registrations & dynamic Console + ID Generation
+        let padawansList = JSON.parse(localStorage.getItem('padawans')) || [
+            { name: "علي فريحات", phone: "0798765432", email: "ali@jedi.space", course: "تعلم الآلة Machine Learning", date: "12/05/2026", rank: "Jedi Master", serial: "KF-STW-10492" },
+            { name: "ندى زغول", phone: "0771234567", email: "nada@force.net", course: "تطوير تطبيقات الويب React", date: "15/06/2026", rank: "Jedi Knight", serial: "KF-STW-20349" },
+            { name: "رعد القضاة", phone: "0785554443", email: "raad@rebel.org", course: "HTML & CSS", date: "10/07/2026", rank: "Padawan", serial: "KF-STW-30485" }
+        ];
+
+        function saveToLocalStorage() {
+            localStorage.setItem('padawans', JSON.stringify(padawansList));
+        }
+
+        function updateConsoleAndID(lastRegisteredPadawan) {
+            const consoleOutput = document.getElementById('consoleOutput');
+            if(!consoleOutput) return;
+
+            // Output all padawans with cool terminal styling
+            let terminalHtml = '<p class="text-slate-500">// قائمة فرسان الـ Padawans المسجلين بنجاح في قاعدة كفرنجة:</p>';
+            padawansList.forEach((st, idx) => {
+                terminalHtml += `<p class="hover:bg-slate-900 p-1 rounded transition-all"><span class="text-slate-500">[${st.date}]</span> <span class="text-cyan-400">#${idx+1}</span> ${st.name} | <span class="text-green-400">${st.course}</span> | الرتبة: <span class="text-purple-400">${st.rank}</span></p>`;
+            });
+            consoleOutput.innerHTML = terminalHtml;
+            // Scroll to bottom of console
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+
+            // Update Hologram ID Card Display with the specified or last registered user
+            const activeUser = lastRegisteredPadawan || padawansList[padawansList.length - 1];
+            if(activeUser) {
+                document.getElementById('idCardName').innerText = activeUser.name;
+                document.getElementById('idCardCourse').innerText = activeUser.course.split('(')[0].trim();
+                document.getElementById('idCardRank').innerText = activeUser.rank;
+                document.getElementById('idCardDate').innerText = `DATE: ${activeUser.date}`;
+                document.getElementById('idCardSerial').innerText = `SN: ${activeUser.serial}`;
+
+                // Colorize rank indicator on ID card
+                const rankNode = document.getElementById('idCardRank');
+                const borderCardNode = document.getElementById('jediIdCard');
+                if (activeUser.rank.includes('Master')) {
+                    rankNode.className = "text-[10px] font-bold text-red-500";
+                    borderCardNode.style.borderColor = "#ff003c";
+                } else if (activeUser.rank.includes('Knight')) {
+                    rankNode.className = "text-[10px] font-bold text-green-400";
+                    borderCardNode.style.borderColor = "#00ff66";
+                } else {
+                    rankNode.className = "text-[10px] font-bold text-cyan-400";
+                    borderCardNode.style.borderColor = "#00ffff";
+                }
+            }
+        }
+
+        window.clearPadawans = function() {
+            playSound('click');
+            padawansList = [];
+            saveToLocalStorage();
+            updateConsoleAndID();
+
+            // Revert ID card to generic template
+            document.getElementById('idCardName').innerText = "زائر المجرة الكريم";
+            document.getElementById('idCardCourse').innerText = "تصفح للتسجيل";
+            document.getElementById('idCardRank').innerText = "Padawan (مبتدئ)";
+            document.getElementById('idCardDate').innerText = "DATE: -- / -- / ----";
+            document.getElementById('idCardSerial').innerText = "SN: KF-STW-99882";
+            document.getElementById('jediIdCard').style.borderColor = "#00ffff";
+        }
+
         window.handleRegistration = function(e) {
-            e.preventDefault(); // Prevent page reload
+            e.preventDefault();
             
-            // Basic validation
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const email = document.getElementById('email').value;
-            const course = document.getElementById('courseSelect').value;
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const courseSelect = document.getElementById('courseSelect');
+            const courseText = courseSelect.options[courseSelect.selectedIndex].text;
+            const courseVal = courseSelect.value;
             
             const alertBox = document.getElementById('formAlert');
-            alertBox.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700');
-            
-            // Simple Phone regex for Jordan (starts with 07 followed by 8 digits)
-            const phoneRegex = /^07\d{8}$/;
-            
+            alertBox.className = "p-4 mb-6 rounded-xl font-bold text-xs";
+            alertBox.classList.remove('hidden');
+
+            // Phone validations for standard Jordanian format
+            const phoneRegex = /^07[789]\d{7}$/;
             if(!phoneRegex.test(phone)) {
-                alertBox.classList.add('bg-red-100', 'text-red-700');
-                alertBox.innerHTML = '<i class="fas fa-exclamation-circle mr-2"></i> الرجاء إدخال رقم هاتف أردني صحيح (مثال: 0791234567)';
-                alertBox.classList.remove('hidden');
+                playSound('click');
+                alertBox.classList.add('bg-red-500/10', 'border', 'border-red-500/30', 'text-red-400');
+                alertBox.innerHTML = '<i class="fas fa-exclamation-circle ml-2"></i> خطأ في خط الاتصال التناظري! يرجى إدخال رقم هاتف خلوي أردني صحيح يبدأ بـ 07 (مثال: 0791234567)';
                 return;
             }
 
-            // If success
-            alertBox.classList.add('bg-green-100', 'text-green-700', 'border', 'border-green-400');
-            alertBox.innerHTML = `<i class="fas fa-check-circle mr-2"></i> شكراً لك يا ${name}. تم تسجيل طلبك لدورة ${course} بنجاح. سنتواصل معك قريباً.`;
-            alertBox.classList.remove('hidden');
-            
-            // Reset form
+            // Determine galactic Rank based on selected course complexity
+            let galacticRank = "Padawan (مبتدئ)";
+            if (courseVal.includes('Machine Learning') || courseVal.includes('Deep Learning')) {
+                galacticRank = "Jedi Master (رتبة خبير)";
+            } else if (courseVal.includes('React') || courseVal.includes('Flutter') || courseVal.includes('Prompt')) {
+                galacticRank = "Jedi Knight (رتبة متوسط)";
+            }
+
+            // Generate customized galactic certificate / serial key
+            const uniqueSerial = "KF-STW-" + Math.floor(Math.random() * 90000 + 10000);
+            const currentDate = new Date().toLocaleDateString('en-GB');
+
+            const newRegistration = {
+                name: name,
+                phone: phone,
+                email: email,
+                course: courseVal,
+                date: currentDate,
+                rank: galacticRank,
+                serial: uniqueSerial
+            };
+
+            padawansList.push(newRegistration);
+            saveToLocalStorage();
+            updateConsoleAndID(newRegistration);
+
+            // Play futuristic success chime
+            playSound('success');
+
+            // Show glorious neon success message
+            alertBox.classList.add('bg-green-500/10', 'border', 'border-green-500/30', 'text-green-400');
+            alertBox.innerHTML = `<i class="fas fa-check-circle ml-2"></i> تهانينا يا ${name}! لقد استقبل ميثاق الجيدي طلبك بنجاح لدورة ${courseVal}. تم إصدار رتبتك [${galacticRank}] وبطاقة هويتك الرقمية بنجاح بالأسفل!`;
+
+            // Reset registration form fields
             document.getElementById('regForm').reset();
-            
-            // Hide alert after 5 seconds
+
+            // Scroll down to view the newly minted ID Card smoothly
+            setTimeout(() => {
+                document.getElementById('console').scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+
+            // Hide alert banner after 8 seconds
             setTimeout(() => {
                 alertBox.classList.add('hidden');
-            }, 5000);
+            }, 8000);
         }
 
-        // 13. Dynamic Courses Load (Simulating loading the rest of the list)
-        const moreCoursesData = [
-            { img: 'https://images.unsplash.com/photo-1617042375876-a13e36732a04?auto=format&fit=crop&w=600&q=80', title: 'Flutter', price: '280', level: 'متوسط', hours: '70', type: 'تطبيقات الهواتف' },
-            { img: 'https://images.unsplash.com/photo-1526379095098-d400fd0bfce8?auto=format&fit=crop&w=600&q=80', title: 'Python', price: '200', level: 'مبتدئ', hours: '50', type: 'برمجة عامة' },
-            { img: 'https://images.unsplash.com/photo-1627398225258-14f043d1438e?auto=format&fit=crop&w=600&q=80', title: 'Laravel', price: '250', level: 'متقدم', hours: '60', type: 'تطوير الويب' },
-            { img: 'https://images.unsplash.com/photo-1655720828018-edd2daec9349?auto=format&fit=crop&w=600&q=80', title: 'Prompt Engineering', price: '220', level: 'متوسط', hours: '30', type: 'ذكاء اصطناعي' },
-            { img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80', title: 'Data Science', price: '420', level: 'متقدم', hours: '80', type: 'تحليل بيانات' },
-            { img: 'https://images.unsplash.com/photo-1599839619722-39751411ea63?auto=format&fit=crop&w=600&q=80', title: 'AI Web Development', price: '550', level: 'خبير', hours: '100', type: 'مدمج' }
-        ];
-
-        const loadMoreBtn = document.getElementById('loadMoreCoursesBtn');
-        const moreCoursesContainer = document.getElementById('moreCoursesContainer');
-
-        loadMoreBtn.addEventListener('click', () => {
-            let html = '';
-            moreCoursesData.forEach(course => {
-                html += `
-                <div class="glass rounded-3xl overflow-hidden hover-lift flex flex-col h-full animate-fade-in-up">
-                    <div class="relative h-48 overflow-hidden">
-                        <img src="${course.img}" alt="${course.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
-                        <div class="absolute top-4 right-4 bg-white/90 dark:bg-black/90 px-3 py-1 rounded-full text-xs font-bold text-primary backdrop-blur-sm">${course.level}</div>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold mb-2">${course.title}</h3>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-1">${course.type}</p>
-                        
-                        <div class="flex items-center gap-2 text-sm mb-6 mt-auto">
-                            <i class="far fa-clock text-primary"></i> ${course.hours} ساعة
-                        </div>
-                        
-                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-200 dark:border-slate-700">
-                            <div class="text-2xl font-black text-gradient">${course.price} JOD</div>
-                            <button onclick="openRegister('${course.title}')" class="neo-btn px-4 py-2 rounded-lg font-bold text-sm hover:text-primary">احجز الآن</button>
-                        </div>
-                    </div>
-                </div>
-                `;
-            });
-            moreCoursesContainer.innerHTML = html;
-            moreCoursesContainer.classList.remove('hidden');
-            loadMoreBtn.style.display = 'none'; // Hide button after loading
-        });
-
+        // Initialize lists on startup
+        renderCourses(holocronsData);
+        updateConsoleAndID();
     </script>
 </body>
 </html>
